@@ -1,2 +1,2 @@
 // Agregar únicamente recursos públicos revisados: {title, description, href}
-export const recursos=[];
+export const recursos=[{title:"Proceso de creación de anuncios",description:"Guía interactiva para decidir qué testear, planificar y producir anuncios de ecommerce cada semana.",href:"/recursos/proceso-creacion-anuncios/index.html"}];
