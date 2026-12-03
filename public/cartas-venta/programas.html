@@ -1,0 +1,315 @@
+<!DOCTYPE html><html style="" data-scribe-recorder-ready="true"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entregables por oferta — cheatsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F1F4F3; --card:#FFF; --ink:#17242C; --ink2:#4C5C66; --ink3:#7A8891;
+  --line:#DBE1DF; --line2:#C7CFCC;
+  --k4:#65757F; --vip:#15745B; --mm:#55429E; --gate:#A2620F;
+  --k4-bg:#EDF0F1; --vip-bg:#E4F0EB; --mm-bg:#ECE9F7; --gate-bg:#F7EDDF;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:"Instrument Sans",system-ui,-apple-system,sans-serif;
+  font-size:15px; line-height:1.5; font-variant-numeric:tabular-nums}
+.page{max-width:1280px; margin:0 auto; padding:44px 28px 90px}
+
+header{max-width:70ch; margin:0 0 26px}
+h1{margin:0 0 12px; font-size:32px; line-height:1.15; font-weight:600; letter-spacing:-.02em}
+.lede{margin:0; font-size:16.5px; color:var(--ink2)}
+
+.legend{display:flex; flex-wrap:wrap; gap:8px 18px; margin:0 0 30px; padding:14px 16px;
+  background:var(--card); border:1px solid var(--line); border-radius:12px; font-size:13.5px; color:var(--ink2)}
+.legend span{display:inline-flex; align-items:center; gap:7px}
+
+.flag{display:inline-block; padding:1px 7px; border-radius:5px; font-size:11.5px; font-weight:500;
+  border:1px solid; white-space:nowrap; vertical-align:1px}
+.flag.n{background:var(--vip-bg); border-color:#A8CDBD; color:#0E5241}
+.flag.c{background:var(--gate-bg); border-color:#DCC49B; color:#5C3B08}
+.flag.x{background:#FBEDED; border-color:#E8BFBF; color:#8C2C2C}
+
+.cols{display:grid; grid-template-columns:repeat(3,1fr); gap:20px; align-items:start}
+
+.tier{background:var(--card); border:1px solid var(--line); border-radius:14px; border-top:4px solid var(--k4); overflow:hidden}
+.tier.v{border-top-color:var(--vip)} .tier.m{border-top-color:var(--mm)}
+.tier > header{margin:0; padding:20px 20px 16px; max-width:none; border-bottom:1px solid var(--line); background:var(--k4-bg)}
+.tier.v > header{background:var(--vip-bg)} .tier.m > header{background:var(--mm-bg)}
+.tier h2{margin:0 0 3px; font-size:20px; font-weight:600; letter-spacing:-.01em}
+.tier .prom{margin:0 0 12px; font-size:14px; color:var(--ink2); line-height:1.4}
+.facts{display:grid; grid-template-columns:auto 1fr; gap:3px 12px; font-size:13px; color:var(--ink2)}
+.facts b{font-weight:400; color:var(--ink3)}
+.facts span{font-weight:500}
+
+.grp{padding:14px 20px 4px}
+.grp + .grp{border-top:1px solid var(--line)}
+h3{margin:0 0 6px; font-size:13px; font-weight:500; color:var(--ink3); line-height:1.3}
+h3 em{font-style:normal; color:var(--ink2)}
+
+ul{list-style:none; margin:0; padding:0}
+li{position:relative; padding:6px 0 6px 24px; font-size:14.5px; line-height:1.4; border-top:1px solid #EDF0EF}
+li:first-child{border-top:0}
+li::before{content:""; position:absolute; left:0; top:10px; width:13px; height:13px;
+  border:1.5px solid var(--line2); border-radius:3px; background:var(--card)}
+li .sub{display:block; font-size:12.5px; color:var(--ink3); line-height:1.35; margin-top:1px}
+li .val{color:var(--ink3); font-size:12.5px}
+li.carry{background:var(--k4-bg); margin:0 -20px; padding-left:44px; padding-right:20px; font-weight:500}
+.tier.v li.carry{background:var(--vip-bg)} .tier.m li.carry{background:var(--mm-bg)}
+li.carry::before{left:20px}
+li.off{color:var(--ink3)}
+li.off::before{border-style:dashed}
+
+.total{padding:14px 20px 18px; border-top:1px solid var(--line2); font-size:13.5px; color:var(--ink2)}
+.total b{color:var(--ink); font-weight:500}
+
+.notes{margin:34px 0 0; padding:18px 20px; background:var(--gate-bg); border:1px solid #E4D2B4;
+  border-radius:12px; color:#5C3B08; font-size:14.5px; max-width:80ch}
+.notes p{margin:0 0 8px; line-height:1.5}
+.notes p:last-child{margin:0}
+.notes b{font-weight:600}
+
+@media (max-width:1020px){.cols{grid-template-columns:1fr} .page{padding:32px 18px 70px} h1{font-size:26px}}
+@media print{
+  body{background:#fff} .page{padding:0; max-width:none}
+  .cols{grid-template-columns:repeat(3,1fr); gap:10px}
+  .tier{break-inside:avoid} body{font-size:11px} li{font-size:10.5px; padding:3px 0 3px 18px}
+  h1{font-size:20px} .legend{display:none}
+}
+</style>
+
+<style id="htmlpub-breakpoint-visibility">@media (max-width: 767px) { .hp-hide-mobile { display: none !important; } }
+@media (min-width: 768px) and (max-width: 1199px) { .hp-hide-tablet { display: none !important; } }
+@media (min-width: 1200px) { .hp-hide-desktop { display: none !important; } }</style></head><body style=""><div class="page" style="">
+<header style="" data-persist-nav-id="nav-wq6d6l2">
+  <h1 style="">Entregables por oferta</h1>
+  <p class="lede" style="">Todo lo que incluye cada nivel, cruzando las cartas de venta actuales con lo decidido en la reunión del 3 de septiembre. Para tener delante en la llamada o al montar el onboarding.</p>
+</header>
+
+<div class="legend" style="">
+  <span><i class="flag n">nuevo</i> decidido en la reu, no está en la carta actual</span>
+  <span style=""><i class="flag c">por crear</i> hay que montarlo antes de venderlo</span>
+  <span style=""><i class="flag x" style="">no vender</i> no existe todavía</span>
+</div>
+
+<div class="cols" style="">
+
+  <!-- ===================== 4K ===================== -->
+  <section class="tier" style="">
+    <header style="" data-persist-nav-id="nav-la920vo">
+      <h2 style="">Aceleradora 4K</h2>
+      <p class="prom">Herramientas para llegar a tus primeros 4K al mes con tu tienda</p>
+      <div class="facts">
+        <b>Duración</b><span>12 semanas</span>
+        <b>Valor listado</b><span>USD 10.080</span>
+        <b>Lista</b><span>USD 900 en 1 pago</span>
+        <b></b><span>USD 1.200 en 2 pagos</span>
+      </div>
+    </header>
+
+    <div class="grp">
+      <h3>Formación grabada <em>— los cinco pasos del método</em></h3>
+      <ul>
+        <li>Paso 1: el Método 3 Palancas <span class="val">$500</span><span class="sub">Programa grabado 4K en 6 semanas</span></li>
+        <li>Paso 2: las Bases del Negocio <span class="val">$500</span><span class="sub">Ejercicios guiados de cliente ideal y ofertas</span></li>
+        <li>Paso 3: Palanca de Conversión <span class="val">$1000</span><span class="sub">Estructura de tienda y aplicación de ofertas</span></li>
+        <li>Paso 4: Palanca de Alcance <span class="val">$500</span><span class="sub">Estructura de testeo y escalado en 4 etapas</span></li>
+        <li>Paso 5: Palanca de Recompra <span class="val">$500</span><span class="sub">Automatizaciones de email marketing</span></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h3>Sesiones en vivo</h3>
+      <ul>
+        <li>12 sesiones aceleradoras con Mati <span class="val">$3600</span><span class="sub">Jueves 15 h, 2 h de duración</span></li>
+        <li>Grabaciones de las 12 sesiones <span class="val">$1200</span></li>
+        <li>Tienda Nube nivel inicial <i class="flag c">por crear</i><span class="sub">Separar de la sesión actual, que pasa a ser avanzada</span></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h3>Acompañamiento</h3>
+      <ul>
+        <li>Soporte proactivo 1:1 con CSM <span class="val">$1000</span><span class="sub">Semanal por WhatsApp, 3 meses</span></li>
+        <li>Onboarding 1:1 de 15 min con Juanpa <i class="flag n">nuevo</i><span class="sub">Con Loom común visto antes</span></li>
+        <li>Grupo de WhatsApp de la Aceleradora <i class="flag n">nuevo</i><span class="sub">Grupo único evergreen, ya no por cohorte</span></li>
+        <li>Comunidad de Skool <span class="val">$200</span><span class="sub">Expertos de Meta Ads y Tienda Nube, 3 meses</span></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h3>Kit de recursos y plantillas <em>— $180</em></h3>
+      <ul>
+        <li>Checklist de 150 puntos de tienda</li>
+        <li>Checklist de apps de Tienda Nube, en orden</li>
+        <li>Checklist de las 3 mejores plantillas</li>
+        <li>Bóveda de anuncios</li>
+        <li>Bóveda de +100 tiendas de +10 industrias</li>
+        <li>Bóveda de tutoriales de CapCut</li>
+        <li>Plantillas de ejercicios</li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h3>Bonos</h3>
+      <ul>
+        <li>Jugada de cash rápido #1 <span class="val">$200</span><span class="sub">Campañas para facturar a corto plazo</span></li>
+        <li>Jugada de cash rápido #2 <span class="val">$200</span><span class="sub">Convertir carritos abandonados</span></li>
+        <li>Tutoriales de apps de Tienda Nube <span class="val">$300</span><span class="sub">Acceso de por vida más actualizaciones</span></li>
+        <li>Mini-curso de Email Marketing en Perfit <span class="val">$300</span><span class="sub">De por vida</span></li>
+        <li>Curso de Facebook Ads para tiendas <span class="val">$200</span><span class="sub">Versión 2021</span></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h3>Upsell</h3>
+      <ul>
+        <li>Migración de WordPress a Tienda Nube <i class="flag n">nuevo</i><span class="sub">Unos 300 usd, lo ejecuta Martu</span></li>
+      </ul>
+    </div>
+
+    <p class="total"><b>Garantía:</b> si en 3 meses no tenés tu primera venta automática por anuncios, tres meses extra de acceso. Si ya vendés por anuncios, la garantía es sumar al menos el valor del programa en facturación.</p>
+  </section>
+
+  <!-- ===================== VIP ===================== -->
+  <section class="tier v" style="">
+    <header style="">
+      <h2 style="">VIP de Implementación</h2>
+      <p class="prom" style="">Herramientas para llegar a 10K al mes con tu tienda</p>
+      <div class="facts">
+        <b>Duración</b><span style="">6 meses</span>
+        <b>Valor listado</b><span style="">USD 5.200</span>
+        <b style="">Lista</b><span>USD 1.500 en 1 pago</span>
+        <b></b><span style="">USD 2.000 en 2 pagos</span>
+      </div>
+    </header>
+
+    <div class="grp" style="">
+      <ul style="">
+        <li class="carry" style="">Todo lo de la Aceleradora 4K <i class="flag n">nuevo</i><span class="sub" style="">Completo y desde el primer día</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3>Sesiones en vivo</h3>
+      <ul style="">
+        <li style="">24 sesiones de mentoría con Mati <span class="val">$2400</span><span class="sub">Martes 15 h, unas 2:30 h</span></li>
+        <li style="">Mentoría VIP, separada del nivel inicial <i class="flag n">nuevo</i><span class="sub" style="">Espacio de preguntas avanzadas</span></li>
+        <li style="">Sesiones con especialistas de cada área<span class="sub" style="">Espacios técnicos y estratégicos que se incorporen</span></li>
+        <li style="">Tienda Nube nivel avanzado</li>
+        <li class="off" style="">Sesión de Meta con Pablo <i class="flag x">no vender</i><span class="sub" style="">Sin capacidad hasta que entre otro trafficker</span></li>
+      </ul>
+    </div>
+
+    <div class="grp">
+      <h3 style="">Acompañamiento</h3>
+      <ul style="">
+        <li>Soporte proactivo 1:1 con CSM <span class="val">$1000</span><span class="sub" style="">6 meses. Si ya hay soporte activo, se suma</span></li>
+        <li style="">Grupo VIP de WhatsApp <span class="val">$600</span><span class="sub" style="">Casos de éxito, Nati y Mati dentro, +10 dueños avanzados</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3 style="">Acceso anticipado y contactos</h3>
+      <ul style="">
+        <li>Apps nuevas antes de que se publiquen<span class="sub" style="">Listado como valor incalculable en la carta</span></li>
+        <li style="">Contactos para conseguir ahorros y resultados extra</li>
+        <li>Línea directa con el soporte de las apps <span class="val">$200</span><span class="sub">Por ser partners de las principales de Tienda Nube</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3 style="">Estrategia y auditoría</h3>
+      <ul style="">
+        <li style="">Fechas especiales, paso a paso <span class="val">$1000</span><span class="sub" style="">Hot Sale, Cyber Monday, Black Friday, Navidad, lanzamientos y aniversarios</span></li>
+        <li style="">Auditoría del embudo en vídeo<span class="sub" style="">Páginas de producto, categorías y home, mix de ofertas, anuncios activos y métricas</span></li>
+        <li>Plazo: a los 2 o 3 meses <i class="flag n">nuevo</i><span class="sub">Las primeras 3 o 4 las hace Mati, luego Nati</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3 style="">Upsell</h3>
+      <ul style="">
+        <li style="">Migración de WordPress a Tienda Nube <i class="flag n" style="">nuevo</i></li>
+      </ul>
+    </div>
+
+    <p class="total" style=""><b>Garantía:</b> si en 6 meses no tenés tu primer mes de 4.000 usd, seguís trabajando con el equipo el tiempo que haga falta hasta conseguirlo.</p>
+  </section>
+
+  <!-- ===================== MASTERMIND ===================== -->
+  <section class="tier m" style="">
+    <header style="">
+      <h2 style="">Growin Mastermind</h2>
+      <p class="prom" style="">Herramientas para llegar a entre 20K y 50K al mes con tu tienda</p>
+      <div class="facts" style="">
+        <b style="">Duración</b><span style="">24 semanas</span>
+        <b>Con 1:1 Mati</b><span style="">USD 4.000 · 5.000 en 2 pagos</span>
+        <b style="">Sin 1:1 Mati</b><span style="">USD 3.000 · 4.000 en 2 pagos</span>
+        <b style="">Garantía</b><span style="">Ninguna</span>
+      </div>
+    </header>
+
+    <div class="grp" style="">
+      <ul style="">
+        <li class="carry" style="">Todo lo del VIP <i class="flag n" style="">nuevo</i><span class="sub" style="">Grupo, sesiones y soporte incluidos</span><i class="flag x" style="" data-htmlpub-settled="1">no vender</i></li>
+        <li class="carry" style="">Backend completo de contenidos<span class="sub" style="">Plataforma, frameworks, clases y recursos del VIP y del 4K. Hoy en sisteme.io, migra a Skool</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3 style="">Espacio propio</h3>
+      <ul>
+        <li style="">Mentoría privada del Mastermind<span class="sub" style="">Grupo reducido, semanal, decisiones de negocio y cuellos de botella</span></li>
+        <li style="">Grupo de WhatsApp exclusivo<span class="sub" style="">No masivo. Marcas en desafíos similares</span></li>
+        <li style="">Seguimiento de CSM<span class="sub">Durante toda la duración contratada</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3 style="">Sesiones 1:1 <em style="">— todas nuevas</em></h3>
+      <ul style="">
+        <li style="">Auditoría general con Nati <i class="flag n">nuevo</i><span class="sub" style="">Una hora. Corrección de planillas en vivo y revisión de tienda y campañas</span></li>
+        <li style="">Tienda con Martu <i class="flag n" style="">nuevo</i><span class="sub" style="">Implementación si está en cero, auditoría si ya tiene algo</span></li>
+        <li style="">Meta con el trafficker <i class="flag n" style="">nuevo</i><span class="sub" style="">Seteo inicial completo de cuenta, o auditoría de configuración y campañas</span></li>
+        <li style="">Sesión con Mati <i class="flag n" style="">solo versión 4K</i><span class="sub" style="">A los 2 o 3 meses, cuando ya hay historial que analizar. Es lo que diferencia las dos versiones</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3 style="">Construcción conjunta</h3>
+      <ul style="">
+        <li style="">Primera edición MVP<span class="sub">Más cercanía y atención. El espacio se ajusta con el grupo</span></li>
+        <li style="">Recursos que se desarrollan sobre la marcha<span class="sub" style="">Planificación comercial anual, retención, email, WhatsApp, producción de contenido, métricas avanzadas, LTV, fechas especiales, escalamiento rentable y organización operativa</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3 style="">Pendiente</h3>
+      <ul style="">
+        <li class="off" style="">Módulos de equipo y delegación <i class="flag x">no vender</i><span class="sub" style="">Armar tu equipo de marketing y cómo delegar contenido. Sin grabar</span></li>
+      </ul>
+    </div>
+
+    <div class="grp" style="">
+      <h3 style="">Upsell</h3>
+      <ul>
+        <li>Migración de WordPress a Tienda Nube <i class="flag n">nuevo</i></li>
+      </ul>
+    </div>
+
+    <p class="total" style=""><b>Sin garantía de resultado.</b> La carta ya dice que no es una garantía de facturación ni una agencia que lo hace todo, y que los resultados dependen de oferta, producto, margen, ejecución, presupuesto, mercado, equipo, stock y velocidad de implementación.</p>
+  </section>
+
+</div>
+
+<div class="notes" style="">
+  <p style=""><b>Dos choques con las cartas actuales.</b></p>
+  <p style="">La carta del VIP promete 4.000 usd al mes en 6 meses, y en la reu quedó que la promesa del VIP pasa a ser 10K. La garantía escrita está atada a la promesa vieja, así que si se sube la promesa hay que decidir qué pasa con esa garantía antes de mandar la carta nueva.</p>
+  <p style="">El soporte proactivo 1:1 con CSM aparece en los tres niveles y no se mencionó en la reunión. Con Nati cargada y Juanpa asumiendo el onboarding, conviene confirmar quién lo sostiene antes de seguir vendiéndolo como entregable.</p>
+</div>
+
+</div>
+</body></html>
