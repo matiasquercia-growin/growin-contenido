@@ -106,6 +106,25 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
 .ab-pair>span{color:var(--muted);font-weight:850}
 @media(max-width:680px){.test-row{grid-template-columns:1fr}.ab-pair>.art{height:66px}}
 @media print{.art{background:#fff!important;color:#321c5b!important}.art .paper{fill:#f4effb}.art .gridline{stroke:#e4dced}}
+
+.why{display:grid;gap:14px;margin-top:18px}
+.why-panel{margin:0;background:var(--canvas);border:1px solid var(--line);border-radius:14px;padding:clamp(12px,2.7vw,24px);min-width:0}
+.why-panel h3{font-size:clamp(1.24rem,2.7vw,1.65rem);margin-bottom:9px;color:var(--accent)}
+.why-line{font-size:clamp(1rem,2.1vw,1.18rem);font-weight:650;line-height:1.45;margin-bottom:15px}
+.why-cases{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none}
+.why-case{background:var(--card);min-width:0;padding:12px;border:1px solid var(--line);border-radius:9px}
+.why-case.low{border-top:3px solid #eea0b7}
+.why-case.high{border-top:3px solid var(--mint)}
+.why-pair{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:0 0 7px}
+.why-chip{max-width:100%;font-size:.85rem;font-weight:800;color:var(--ink);background:#352755;border-radius:6px;padding:4px 8px}
+.why-chip.low{color:#ffd8e4;background:#41213b}
+.why-chip.high{color:#b4ffea;background:#123d36}
+.why-result{display:block;padding-top:8px;border-top:1px solid var(--line)}
+.why-note{color:var(--muted);font-size:.88rem;margin:4px 0 0}
+.why-decision{margin:12px 0 0;color:var(--muted)}
+.why-decision strong{color:var(--ink)}
+@media(max-width:680px){.why-cases{grid-template-columns:1fr}}
+@media print{.why-panel{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -157,23 +176,59 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
   </section>
   <section class="chapter" id="orden">
     <h2>Por qué el orden es producto → ángulo → formato</h2>
-    <p>Cada respuesta te deja una variable con evidencia para el próximo test. La prioridad depende de lo que ya sabés que funciona con tu tienda.</p>
+    <p>El producto determina qué estás ofreciendo. El ángulo determina quién se interesa y por qué. El formato es la manera de mostrarle esa idea.</p>
+    <div class="why">
+      <section class="why-panel product-art" aria-labelledby="producto-primero">
+        <h3 id="producto-primero">Primero, producto</h3>
+        <p class="why-line">Un mal producto no te lo levanta el mejor anuncio. Un buen producto puede vender igual con un anuncio malísimo.</p>
+        <ul class="why-cases">
+          <li class="why-case low">
+            <div class="why-pair"><span class="why-chip low">Mal producto</span><span aria-hidden="true">+</span><span class="why-chip">Gran anuncio</span></div>
+            <strong class="why-result">Llama la atención, cuesta venderlo.</strong>
+            <p class="why-note">Un video impecable puede traer visitas a una mochila que el cliente no quiere comprar.</p>
+          </li>
+          <li class="why-case high">
+            <div class="why-pair"><span class="why-chip high">Buen producto</span><span aria-hidden="true">+</span><span class="why-chip">Mal anuncio</span></div>
+            <strong class="why-result">Puede vender igual.</strong>
+            <p class="why-note">Si la mochila tiene demanda y resuelve algo que importa, hasta una foto básica puede generar compras.</p>
+          </li>
+        </ul>
+        <p class="why-decision"><strong>Qué testeás primero.</strong> Qué producto puede vender en pauta con un costo que te sirva.</p>
+      </section>
+      <section class="why-panel angle-art" aria-labelledby="angulo-antes-del-formato">
+        <h3 id="angulo-antes-del-formato">Después, ángulo. Recién ahí, formato.</h3>
+        <p class="why-line">Un mal ángulo no te lo levanta el mejor formato. Un buen ángulo puede vender con un formato básico. El formato puede llamar la atención. El ángulo define qué motivo de compra le das a la persona que mira.</p>
+        <ul class="why-cases">
+          <li class="why-case low">
+            <div class="why-pair"><span class="why-chip low">Ángulo poco relevante</span><span aria-hidden="true">+</span><span class="why-chip">Gran formato</span></div>
+            <strong class="why-result">Puede atraer clics de gente que no va a comprar.</strong>
+            <p class="why-note">Un video con edición llamativa sobre los colores de la mochila puede atraer a gente que solo mira diseños.</p>
+          </li>
+          <li class="why-case high">
+            <div class="why-pair"><span class="why-chip high">Ángulo relevante</span><span aria-hidden="true">+</span><span class="why-chip">Formato básico</span></div>
+            <strong class="why-result">Puede atraer a la persona que sí la necesita.</strong>
+            <p class="why-note">Una foto con «Llevá la compu separada de las llaves» le habla a quien busca resolver ese problema.</p>
+          </li>
+        </ul>
+        <p class="why-decision"><strong>Qué testeás después.</strong> Con un producto que vende, buscá el motivo de compra. Cuando ese ángulo ya funciona, probá cómo contarlo o demostrarlo mejor.</p>
+      </section>
+    </div>
     <figure class="figure">
       <ol class="sequence">
         <li class="block product">
           <svg class="art product-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><g transform="translate(53 59) scale(0.55)"><path class="soft" d="M-24 38V-3q0-24 24-24T24-3v41Z"/><path class="outline" d="M-25 36V0a25 25 0 0150 0v36a6 6 0 01-6 6h-38a6 6 0 01-6-6ZM-9-23v-5a9 9 0 0118 0v5M-17 13h34v16a5 5 0 01-5 5h-24a5 5 0 01-5-5Zm2 6h30M9 19v4"/><path class="subtle" d="M-17 1q17-20 34 0"/></g><g transform="translate(120 54) scale(0.84)"><path class="soft" d="M-24 38V-3q0-24 24-24T24-3v41Z"/><path class="outline" d="M-25 36V0a25 25 0 0150 0v36a6 6 0 01-6 6h-38a6 6 0 01-6-6ZM-9-23v-5a9 9 0 0118 0v5M-17 13h34v16a5 5 0 01-5 5h-24a5 5 0 01-5-5Zm2 6h30M9 19v4"/><path class="subtle" d="M-17 1q17-20 34 0"/></g><g transform="translate(187 59) scale(0.55)"><path class="soft" d="M-24 38V-3q0-24 24-24T24-3v41Z"/><path class="outline" d="M-25 36V0a25 25 0 0150 0v36a6 6 0 01-6 6h-38a6 6 0 01-6-6ZM-9-23v-5a9 9 0 0118 0v5M-17 13h34v16a5 5 0 01-5 5h-24a5 5 0 01-5-5Zm2 6h30M9 19v4"/><path class="subtle" d="M-17 1q17-20 34 0"/></g><rect class="subtle" x="92" y="20" width="56" height="75" rx="8"/><circle class="accent" cx="148" cy="25" r="8"/><path d="m145 25 2 2 4-4" stroke="#090617" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="marker">Producto</span>
           <h3>¿Qué convierte en pauta?</h3>
-          <p class="muted">El producto es lo que el cliente compra. Si todavía no sabés cuál puede vender con un costo que te sirva, probá productos antes de dedicar tiempo a producir muchas versiones de un mismo anuncio.</p>
+          <p class="muted">Encontrá un producto que convierta a un costo que te sirva.</p>
         </li>
         <li class="block angle">
           <svg class="art angle-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><path class="subtle" d="M36 60h168"/><circle class="paper" cx="45" cy="60" r="19"/><circle class="paper" cx="120" cy="60" r="28"/><circle class="paper" cx="194" cy="60" r="19"/><g transform="translate(45 61) scale(0.67)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g><g transform="translate(120 61) scale(1)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g><g transform="translate(194 61) scale(0.67)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g><circle class="outline" cx="120" cy="60" r="34"/><path class="subtle" d="M120 17v10m43 33h-9m-34 43v-9m-43-34h9"/></svg><span class="marker">Ángulo</span>
           <h3>¿Qué motivo mueve la compra?</h3>
-          <p class="muted">El mensaje filtra a quién atraés. Con el producto validado, probá dolores, deseos u objeciones distintos y buscá cuáles traen personas con intención de comprar.</p>
+          <p class="muted">Con el producto validado, probá dolores, deseos u objeciones distintos.</p>
         </li>
         <li class="block format">
           <svg class="art format-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><g transform="translate(67 59) scale(.85)"><rect class="paper" x="-35" y="-23" width="70" height="46" rx="6"/><path class="outline" d="m-5-8 13 8L-5 8z"/><path class="subtle" d="M-25 16h50"/></g><g transform="translate(173 59) scale(.85)"><rect class="paper" x="-36" y="-17" width="67" height="42" rx="6"/><rect class="paper" x="-30" y="-24" width="67" height="42" rx="6"/><path class="outline" d="M-18-1h20m-20 7h34m-34-14h12"/><circle class="accent" cx="24" cy="-8" r="3"/></g><path class="outline" d="M107 58h25m-8-7 8 7-8 7"/></svg><span class="marker">Formato</span>
           <h3>¿Cómo mostrás mejor esa idea?</h3>
-          <p class="muted">Con producto y ángulo validados, probá otra forma de contarlo o demostrarlo. El test se apoya en dos cosas que ya mostraron resultados.</p>
+          <p class="muted">Con producto y ángulo validados, probá otra forma de comunicar la misma idea.</p>
         </li>
       </ol>
       <figcaption>Si ya tenés un producto y un ángulo que venden de forma repetida, podés arrancar por formato. Si cambia la temporada y tus productos habituales pierden tracción, volvé a revisar qué producto conviene pautar.</figcaption>
@@ -209,6 +264,6 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
     <p class="callout">Antes de grabar tu próximo anuncio, completá esta frase. «Quiero saber si ___ funciona mejor que ___. Para compararlos voy a mantener ___».</p>
   </section>
 </main>
-<footer class="wrap">Growin Academy · Metodología de testeo de anuncios · Versión 1.1</footer>
+<footer class="wrap">Growin Academy · Metodología de testeo de anuncios · Versión 1.2</footer>
 </body>
 </html>
