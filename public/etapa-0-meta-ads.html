@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Aprendé qué testear en la etapa 0 de Meta Ads y cómo pasar a la etapa 1 con el método Growin.">
+<meta name="description" content="Aprendé qué testear en la etapa 0 de Meta Ads y cómo armar una comparación de intereses con el método Growin.">
 <title>Etapa 0 de Meta Ads | Growin Academy</title>
 <style>
 :root{color-scheme:dark;--bg:#090617;--panel:#181036;--visual:#100b25;--card:#211644;--line:#44366a;--text:#f6f2ff;--muted:#c6bddb;--green:#56e0bb;--purple:#a98aff;--gold:#f5d08a}
@@ -28,9 +28,9 @@ nav a:hover{border-color:var(--green)}
 main{padding-block:20px 8px}
 .chapter{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:clamp(15px,4vw,38px);margin-bottom:16px;scroll-margin-top:12px}
 .kicker{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--gold);margin-bottom:9px}
-.summary,.track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
-.summary li,.track li,.sample li,.route{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-width:0}
-.summary strong,.route strong{display:block;color:var(--green)}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+.summary li{padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);min-width:0}
+.summary strong{display:block;color:var(--green)}
 .matrix{background:var(--visual);margin:16px 0 0;padding:clamp(10px,2vw,20px);border:1px solid var(--line);border-radius:14px}
 .matrix table{border-collapse:collapse;width:100%;table-layout:fixed}
 .matrix caption{text-align:left;color:var(--muted);padding-bottom:10px}
@@ -42,23 +42,11 @@ main{padding-block:20px 8px}
 .map-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
 .map-notes p{margin:0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;color:var(--muted)}
 .map-notes strong{display:block;color:var(--gold)}
-.spaced{margin-top:20px}
-.sample{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}
-.sample li{display:grid;grid-template-columns:3rem minmax(0,1fr);gap:8px;align-items:start}
-.tag{display:inline-flex;align-items:center;justify-content:center;width:2rem;height:2rem;border:1px solid var(--line);border-radius:7px;color:var(--gold);font-weight:850}
-.sample strong{display:block}
-.sample span:last-child{color:var(--muted)}
-.callout{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--green);border-radius:0 9px 9px 0;background:#123d36;color:#e5fff5}
-.errors{padding-left:20px;margin:10px 0 0}
-.errors li{margin-bottom:7px}
-.track b{display:block;color:var(--gold);font-size:.85rem}
-.track strong{display:block;margin:4px 0}
-.track span{color:var(--muted)}
 .check{list-style:none;margin:14px 0 0;padding:0}
 .check label{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 0;cursor:pointer}
 .check input{width:20px;height:20px;flex:none;accent-color:var(--green);margin:0}
 footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
-@media(max-width:650px){.summary,.track,.map-notes{grid-template-columns:1fr}.matrix th,.matrix td{padding:8px 4px}.matrix th:first-child{width:42%}}
+@media(max-width:650px){.summary,.map-notes{grid-template-columns:1fr}.matrix th,.matrix td{padding:8px 4px}.matrix th:first-child{width:42%}}
 @media print{
   @page{margin:13mm}
   *{color:#151021!important;background:white!important}
@@ -66,9 +54,45 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
   .wrap{width:100%}
   header,nav,footer{display:none}
   main{padding:0}
-  .chapter,.matrix,.sample li{break-inside:avoid}
+  .chapter,.matrix{break-inside:avoid}
+  .summary{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+.figure{margin:16px 0 0;padding:clamp(10px,2.6vw,24px);background:var(--visual);border:1px solid var(--line);border-radius:14px}
+.figure figcaption{color:var(--muted);margin-top:12px;font-size:.92rem}
+.compare,.journey,.creative{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+.journey,.creative{grid-template-columns:repeat(3,minmax(0,1fr))}
+.step,.choice,.ad{min-width:0;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.step strong,.choice strong,.ad strong,.ad small{display:block}
+.choice span,.step span,.ad p{color:var(--muted)}
+.choice.good,.step.good{background:#123d36;border-color:#56e0bb}
+.choice.warn{background:#41213b;border-color:#ba7794}
+.choice.good strong,.step.good strong{color:var(--green)}
+.choice.warn strong{color:#ffcad9}
+.journey{gap:28px}
+.step{position:relative}
+.step:not(:last-child)::after{position:absolute;right:-24px;top:50%;transform:translateY(-50%);content:"→";color:var(--green);font-weight:900}
+.ad{border-top:3px solid var(--purple)}
+.ad small{margin:9px 0 4px;color:var(--gold);font-weight:750}
+.ad p{margin:0}
+.product-band{display:flex;align-items:center;gap:8px;margin:0 0 10px;padding:8px 12px;color:var(--green);font-weight:800;background:#123d36;border-radius:8px}
+.product-band svg{width:22px;height:22px;flex:none}
+.mistakes{margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mistakes div{padding:12px;background:var(--visual);border:1px solid var(--line);border-radius:10px;min-width:0}
+.mistakes dt{font-weight:800;color:#ffcad9}
+.mistakes dd{margin:4px 0 0;color:var(--muted)}
+.matrix tbody td{color:var(--text);font-weight:800}
+.matrix tbody td span{display:inline-grid;place-items:center;min-width:1.75em;padding:1px 4px;border-radius:5px;background:var(--card);border:1px solid var(--line)}
+@media(max-width:650px){
+  .compare,.journey,.creative,.mistakes{grid-template-columns:1fr}
+  .journey{gap:24px}
+  .step:not(:last-child)::after{top:auto;bottom:-24px;right:50%;transform:translateX(50%);content:"↓"}
+}
+@media print{
+  .figure,.mistakes div{break-inside:avoid}
   main:has(#mapa:target)>.chapter:not(#mapa){display:none}
-  .summary,.track{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .map-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 </style>
 </head>
@@ -77,13 +101,15 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
   <div class="wrap masthead">
     <div class="brand">GROWIN / ACADEMY</div>
     <h1>Etapa 0 de <span>Meta Ads</span></h1>
-    <p class="lead">Qué testear, qué mantener igual y cómo elegir un interés para arrancar la etapa 1.</p>
+    <p class="lead">Cómo elegir qué pautar, armar tres anuncios y comparar intereses sin mezclar variables.</p>
     <nav aria-label="Temas de la clase">
       <ul>
         <li><a href="#mapa">Mapa visual</a></li>
-        <li><a href="#producto">Producto y anuncios</a></li>
+        <li><a href="#producto">Best seller</a></li>
+        <li><a href="#anuncios">Tres anuncios</a></li>
+        <li><a href="#destino">Destino del clic</a></li>
+        <li><a href="#errores">Errores típicos</a></li>
         <li><a href="#lectura">Cómo leer el test</a></li>
-        <li><a href="#etapa-1">Paso a etapa 1</a></li>
         <li><a href="#checklist">Checklist</a></li>
       </ul>
     </nav>
@@ -91,7 +117,7 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
 </header>
 <main class="wrap">
   <section class="chapter" id="mapa">
-    <p class="kicker">Mapa visual de campaña</p>
+    <p class="kicker">Growin Academy · Mapa visual de campaña</p>
     <h2>En etapa 0 testeás intereses</h2>
     <p>Armá un conjunto por interés y repetí exactamente los mismos tres anuncios en cada uno. Así podés comparar cómo responde cada interés al mismo producto y a los mismos mensajes.</p>
     <ul class="summary">
@@ -104,51 +130,77 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
         <caption>Tres conjuntos ilustrativos con el mismo paquete de anuncios</caption>
         <thead><tr><th scope="col">Conjunto</th><th scope="col"><abbr title="Anuncio A">A</abbr></th><th scope="col"><abbr title="Anuncio B">B</abbr></th><th scope="col"><abbr title="Anuncio C">C</abbr></th></tr></thead>
         <tbody>
-        <tr><th scope="row">Interés 1</th><td>A</td><td>B</td><td>C</td></tr>
-        <tr><th scope="row">Interés 2</th><td>A</td><td>B</td><td>C</td></tr>
-        <tr><th scope="row">Interés 3</th><td>A</td><td>B</td><td>C</td></tr>
+        <tr><th scope="row">Interés 1</th><td><span>A</span></td><td><span>B</span></td><td><span>C</span></td></tr>
+        <tr><th scope="row">Interés 2</th><td><span>A</span></td><td><span>B</span></td><td><span>C</span></td></tr>
+        <tr><th scope="row">Interés 3</th><td><span>A</span></td><td><span>B</span></td><td><span>C</span></td></tr>
         </tbody>
       </table>
       <figcaption class="shared">A, B y C son tres anuncios del mismo producto. Los tres llevan a la misma ficha.</figcaption>
     </figure>
     <div class="map-notes">
       <p><strong>Evitá estos errores</strong>Productos nuevos, varios productos en el mismo test, varios dolores por anuncio y clics a categoría o home.</p>
-      <p><strong>Después, en etapa 1</strong>Con el interés elegido, poné un anuncio por conjunto y testeá una variable por vez. Producto → ángulo → formato.</p>
+      <p><strong>Antes de publicar</strong>Confirmá ventas previas del producto, un problema por anuncio y la URL exacta de la ficha.</p>
     </div>
   </section>
   <section class="chapter" id="producto">
-    <h2>Elegí tu best seller y escribí tres anuncios</h2>
-    <p>Arrancá con un producto que ya tenga ventas. Ese historial te da evidencia previa de demanda y reduce una incógnita al comparar intereses. Si tenés varios candidatos, mirá el historial de ventas, la rentabilidad y el ticket.</p>
-    <p>Volvé al mapa de empatía y elegí tres problemas concretos. Convertí cada uno en un mensaje. El <strong>ángulo</strong> es la idea que querés comunicar. El <strong>formato</strong> es cómo la mostrás, por ejemplo, un video con voz en off o un carrusel.</p>
-    <h3>Ejemplo ficticio · Una mochila urbana</h3>
-    <ol class="sample">
-      <li><span class="tag">A</span><div><strong>Proteger la notebook</strong><span>«Llevá la compu separada de las llaves y del cargador».</span></div></li>
-      <li><span class="tag">B</span><div><strong>Encontrar todo rápido</strong><span>«Sacá la SUBE sin revolver toda la mochila».</span></div></li>
-      <li><span class="tag">C</span><div><strong>Comodidad en el viaje</strong><span>«Llevá lo de todo el día con correas acolchadas».</span></div></li>
-    </ol>
-    <div class="route"><strong>Destino de A, B y C</strong>La ficha de esa mochila, donde la persona puede confirmar lo que vio en el anuncio y comprar.</div>
-    <h3 class="spaced">Errores que te complican la lectura</h3>
-    <ul class="errors">
-      <li><strong>Arrancar con un lanzamiento.</strong> Sumás la duda de si ese producto tiene demanda.</li>
-      <li><strong>Repartir los tres anuncios entre productos distintos.</strong> Cambiás lo que ofrecés mientras comparás intereses.</li>
-      <li><strong>Mezclar varios dolores en un anuncio.</strong> El mensaje se vuelve genérico y cuesta identificar qué idea conectó.</li>
-      <li><strong>Mandar a la home o a una categoría.</strong> La persona tiene que buscar el producto que le acabás de mostrar.</li>
-    </ul>
+    <h2>¿Por qué arrancar con el best seller?</h2>
+    <p>Elegí el producto que ya sabés que tu cliente compra. Si tenés varios candidatos, mirá el historial de ventas, la rentabilidad y el ticket. Con demanda observada, podés concentrar la prueba en cómo responden los distintos intereses.</p>
+    <figure class="figure">
+      <ul class="compare">
+        <li class="choice good"><strong>Best seller</strong><span>Ya tiene ventas. Arrancás con evidencia de demanda y comparás los intereses.</span></li>
+        <li class="choice warn"><strong>Producto nuevo</strong><span>Todavía falta validar la demanda. Si no vende, quedan abiertas dos preguntas: qué público responde y si alguien quiere ese producto.</span></li>
+      </ul>
+      <figcaption>Si el best seller no vende en esta campaña, usá su historial como punto de partida y revisá primero la segmentación, el mensaje y la ficha.</figcaption>
+    </figure>
+  </section>
+  <section class="chapter" id="anuncios">
+    <h2>¿Cómo armás los tres anuncios?</h2>
+    <p>Elegí tres problemas concretos del mapa de empatía. Cada problema se convierte en un ángulo, la idea que le querés comunicar al cliente. Dale un anuncio propio a cada ángulo.</p>
+    <figure class="figure">
+      <p class="product-band">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="6" width="14" height="15" rx="3"/><path d="M9 6V4a3 3 0 0 1 6 0v2M5 14h14m-7 0v3"/></svg>
+        Ejemplo ficticio · Una mochila urbana
+      </p>
+      <ol class="creative">
+        <li class="ad"><strong>Anuncio A</strong><small>Problema del cliente</small><p>La compu se raya con las llaves.</p><small>Ángulo · Protección</small><p>«Llevá la compu separada de las llaves y del cargador».</p></li>
+        <li class="ad"><strong>Anuncio B</strong><small>Problema del cliente</small><p>Pierde tiempo buscando la SUBE.</p><small>Ángulo · Acceso rápido</small><p>«Sacá la SUBE sin revolver toda la mochila».</p></li>
+        <li class="ad"><strong>Anuncio C</strong><small>Problema del cliente</small><p>Las correas le molestan durante el viaje.</p><small>Ángulo · Comodidad</small><p>«Llevá lo de todo el día con correas acolchadas».</p></li>
+      </ol>
+      <figcaption>Misma mochila en A, B y C. Cada anuncio desarrolla una sola idea.</figcaption>
+    </figure>
+  </section>
+  <section class="chapter" id="destino">
+    <h2>¿A dónde va el clic?</h2>
+    <p>Usá la URL de la ficha exacta de tu best seller en los tres anuncios. La ficha tiene que mostrar el producto prometido y ofrecer un camino directo a la compra.</p>
+    <figure class="figure">
+      <ol class="journey">
+        <li class="step"><strong>Anuncio A, B o C</strong><span>La persona ve la mochila urbana.</span></li>
+        <li class="step good"><strong>Ficha de la mochila</strong><span>Encuentra el mismo producto, su precio y los detalles.</span></li>
+        <li class="step"><strong>Agregar al carrito</strong><span>Puede avanzar desde esa misma ficha.</span></li>
+      </ol>
+      <figcaption>En la home o en la categoría la persona tiene que volver a buscar el producto. Ese paso extra complica la lectura del test.</figcaption>
+    </figure>
+  </section>
+  <section class="chapter" id="errores">
+    <h2>¿Qué errores te complican la lectura?</h2>
+    <dl class="mistakes">
+      <div><dt>Arrancar con un producto nuevo</dt><dd>Elegí un best seller con ventas previas para partir de demanda observada.</dd></div>
+      <div><dt>Usar un producto distinto en cada anuncio</dt><dd>Prepará A, B y C sobre el mismo producto y repetilos en todos los conjuntos.</dd></div>
+      <div><dt>Meter varios dolores en un anuncio</dt><dd>Dale un anuncio propio a cada problema para que el mensaje sea específico.</dd></div>
+      <div><dt>Mandar el clic a la home o a la categoría</dt><dd>Abrí el enlace de cada anuncio y verificá que lleve a la ficha exacta.</dd></div>
+    </dl>
   </section>
   <section class="chapter" id="lectura">
-    <h2>Elegí un interés con señales de compra</h2>
-    <p>Empezá por los conjuntos que ya generaron compras. Si dos intereses tienen ventas parecidas, podés elegir el que tenga mejor ROAS o más pagos iniciados como señal complementaria. Cualquiera de los dos puede servir de base si ambos dieron una señal de compra.</p>
-    <p class="callout">Si ninguno vende, revisá primero el armado. Chequeá que cada conjunto tenga los mismos anuncios, que la ficha abra en el producto correcto y dónde se pierde el tráfico entre la visita y la compra. El historial te permite arrancar con demanda ya observada. La respuesta de ese producto en pauta se valida con el test.</p>
-  </section>
-  <section class="chapter" id="etapa-1">
-    <h2>En etapa 1 testeás producto, ángulo y formato</h2>
-    <p>Usá el interés elegido en una campaña aparte. Podés reutilizar los tres anuncios iniciales, cada uno en su propio conjunto. Así pasás de comparar intereses con un paquete de anuncios a evaluar las piezas por separado.</p>
-    <ol class="track">
-      <li><b>Primero</b><strong>Producto</strong><span>Buscá qué producto convierte en pauta. Si ya tenés uno validado en anuncios, usalo para pasar al siguiente nivel.</span></li>
-      <li><b>Después</b><strong>Ángulo</strong><span>Mantené el producto y probá ideas distintas. Empezá con un formato fácil de producir para enfocarte en el mensaje.</span></li>
-      <li><b>Por último</b><strong>Formato</strong><span>Mantené el producto y el ángulo que funcionó. Probá otras formas de comunicar esa misma idea.</span></li>
-    </ol>
-    <p class="callout">Antes de subir un test, escribí qué querés aprender. Cambiá una variable por vez para poder usar la respuesta en el próximo anuncio.</p>
+    <h2>¿Cómo leés el test?</h2>
+    <p>Compará primero los conjuntos que generaron compras. Si las ventas son parecidas, mirá el ROAS (ingresos atribuidos por cada peso invertido en anuncios) y los pagos iniciados como señales complementarias.</p>
+    <figure class="figure">
+      <ol class="journey">
+        <li class="step"><strong>Visita a la ficha</strong><span>¿Los anuncios traen visitas al producto correcto?</span></li>
+        <li class="step"><strong>Pago iniciado</strong><span>¿Las visitas avanzan hasta el checkout?</span></li>
+        <li class="step good"><strong>Compra</strong><span>¿Qué conjuntos generaron ventas?</span></li>
+      </ol>
+      <figcaption>Si ningún conjunto vende, comprobá que los tres anuncios sean idénticos entre conjuntos y revisá en qué paso se corta el recorrido.</figcaption>
+    </figure>
   </section>
   <section class="chapter" id="checklist">
     <h2>Antes de lanzar la etapa 0</h2>
@@ -161,6 +213,6 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
     <p><a href="#mapa">Volver al mapa visual</a></p>
   </section>
 </main>
-<footer class="wrap">Growin Academy · Método de campañas Meta Ads · Versión 1.0</footer>
+<footer class="wrap">Growin Academy · Método de campañas Meta Ads · Versión 1.1</footer>
 </body>
 </html>
