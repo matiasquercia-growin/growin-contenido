@@ -76,6 +76,36 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
 .example-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
 .example-pair h3,.example-pair>p{grid-column:1/-1;margin:0}
 @media(max-width:680px){.example-pair{grid-template-columns:1fr}}
+
+.art{display:block;width:100%;height:auto;color:var(--accent,var(--mint));background:#100b25;border:1px solid var(--line);border-radius:10px}
+.art .outline{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.art .soft{fill:currentColor;opacity:.13}
+.art .subtle{fill:none;stroke:#665486;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.art .accent{fill:currentColor}
+.art .paper{fill:#211644;stroke:#665486;stroke-width:1.5}
+.art .gridline{stroke:#2c2246;stroke-width:1}
+.art + strong,.art + h3,.art + .marker{margin-top:10px}
+.product-art{--accent:var(--mint)}
+.angle-art{--accent:var(--violet)}
+.format-art{--accent:var(--gold)}
+.storyboards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.storyboards figure{min-width:0;margin:0}
+.storyboards figcaption{margin-top:5px;color:var(--ink);font-size:.8rem}
+.example-pair .block .marker{margin-bottom:11px}
+.example-pair .block p{margin-bottom:0}
+.split-example{margin-top:12px}
+.test-row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:10px 14px;align-items:center}
+.test-row dt{grid-column:1/-1}
+.test-row dd{margin:0}
+.test-row dd b{margin-bottom:3px}
+.test-cell{display:grid;gap:5px}
+.test-cell .marker{font-size:.67rem;margin:0;color:var(--muted)}
+.test-cell .test-change{color:var(--ink);font-size:.86rem;font-weight:700}
+.ab-pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:6px}
+.ab-pair>.art{height:68px}
+.ab-pair>span{color:var(--muted);font-weight:850}
+@media(max-width:680px){.test-row{grid-template-columns:1fr}.ab-pair>.art{height:66px}}
+@media print{.art{background:#fff!important;color:#321c5b!important}.art .paper{fill:#f4effb}.art .gridline{stroke:#e4dced}}
 </style>
 </head>
 <body>
@@ -100,13 +130,13 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
     <p>Elegí un anuncio y contestá tres preguntas. ¿Qué vendés? ¿De qué querés convencer a la persona? ¿Cómo le mostrás esa idea?</p>
     <figure class="figure">
       <ul class="grid">
-        <li class="block"><span class="marker product">Producto · Qué vendés</span><strong>Mochila urbana</strong></li>
-        <li class="block"><span class="marker angle">Ángulo · Qué querés transmitir</span><strong>La compu viaja protegida de las llaves</strong></li>
-        <li class="block"><span class="marker format">Formato · Cómo lo mostrás</span><strong>Demo con manos y planos detalle</strong></li>
+        <li class="block"><svg class="art product-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><circle class="soft" cx="120" cy="58" r="47"/><g transform="translate(120 53) scale(1)"><path class="soft" d="M-24 38V-3q0-24 24-24T24-3v41Z"/><path class="outline" d="M-25 36V0a25 25 0 0150 0v36a6 6 0 01-6 6h-38a6 6 0 01-6-6ZM-9-23v-5a9 9 0 0118 0v5M-17 13h34v16a5 5 0 01-5 5h-24a5 5 0 01-5-5Zm2 6h30M9 19v4"/><path class="subtle" d="M-17 1q17-20 34 0"/></g><path class="subtle" d="M73 45h-16m0 0v25m110-25h16m0 0v25"/><circle class="accent" cx="57" cy="72" r="3"/><circle class="accent" cx="183" cy="72" r="3"/></svg><span class="marker product">Producto · Qué vendés</span><strong>Mochila urbana</strong></li>
+        <li class="block"><svg class="art angle-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><g transform="translate(71 60)"><rect class="soft" x="-28" y="-22" width="56" height="36" rx="4"/><rect class="outline" x="-28" y="-22" width="56" height="36" rx="4"/><path class="outline" d="M-35 18h70l-5 6h-60zm30 2H5"/><path class="subtle" d="M-17-9h34m-34 7H4"/></g><path class="subtle" stroke-dasharray="4 4" d="M120 28v65"/><path class="soft" d="M176 25l20 9v18c0 18-14 32-20 34-7-2-21-16-21-34V34Z"/><path class="outline" d="M176 25l20 9v18c0 18-14 32-20 34-7-2-21-16-21-34V34Z"/><g transform="translate(176 53) scale(.78)"><circle class="outline" cx="-4" cy="-5" r="7"/><path class="outline" d="m1 0 13 12m-3-3 4-4m-8 1 3-4"/></g></svg><span class="marker angle">Ángulo · Qué querés transmitir</span><strong>La compu viaja protegida de las llaves</strong></li>
+        <li class="block"><svg class="art format-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><rect class="paper" x="54" y="24" width="132" height="72" rx="8"/><path class="subtle" d="M55 79h130m-117 8h70"/><circle class="soft" cx="121" cy="51" r="19"/><path class="outline" d="m116 42 14 9-14 9zM72 43h14m-7-7v14m78 14h13"/><circle class="accent" cx="74" cy="88" r="3"/></svg><span class="marker format">Formato · Cómo lo mostrás</span><strong>Demo con manos y planos detalle</strong></li>
       </ul>
       <figcaption>Ejemplo ficticio. Dos videos pueden usar formatos distintos, como una demo con voz en off y una persona hablando a cámara.</figcaption>
     </figure>
-    <div class="compare sample">
+    <div class="compare sample split-example">
       <div class="example">
         <small>Misma mochila y misma demo</small>
         <strong>Cambiás el ángulo</strong>
@@ -120,9 +150,9 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
     </div>
     <div class="example-pair" id="boveda">
       <h3>Cómo leer una pieza de la bóveda</h3>
-      <div class="block"><span class="marker angle">Calzado · Cambia el mensaje</span><p>En una pieza, un mueble estrecho sirve de metáfora para hablar del espacio que tienen los dedos. En otra, el recorrido por la fábrica cuenta el origen de la marca. Las dos son videos con ideas distintas.</p></div>
-      <div class="block"><span class="marker format">Remeras · Cambia la ejecución</span><p>Una pieza combina varios testimonios en video. Otra reúne reseñas en una placa. Ambas usan la experiencia de clientes para dar confianza, con recursos visuales distintos.</p></div>
-      <p class="muted">Son referencias creativas. Para medir el efecto de un cambio, armá tu propia comparación dejando las otras variables lo más estables posible.</p>
+      <div class="block"><span class="marker angle">Calzado · Cambia el mensaje</span><div class="storyboards"><figure><svg class="art angle-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="soft" d="M24 18h192v77H24z"/><path class="outline" d="M23 18h194v80H23zM21 100h198M37 100v8m165-8v8M177 19v77m15-45v15"/><path class="subtle" d="M37 33h128v54H37z"/><circle class="outline" cx="93" cy="55" r="13"/><path class="outline" d="M106 64q15-4 24 21h-27l-17-13-16 13H52m75 0h27"/></svg><figcaption>Escena en un mueble estrecho</figcaption></figure><figure><svg class="art angle-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect class="paper" x="14" y="26" width="212" height="71" rx="7"/><path class="soft" d="M25 83v-37l28-14v15l28-15v15l27-15v51Z"/><path class="outline" d="M25 83V46l28-14v15l28-15v15l27-15v51Zm16-22h10m13 0h10m13 0h10"/><path class="outline" d="M124 78q16-2 25-25l13-3q9 18 26 22l18 3 5 8h-86z"/><path class="subtle" d="M129 89h82m-61-26 9 3m-4-10 9 4"/></svg><figcaption>Recorrido por la fábrica</figcaption></figure></div><p>En una pieza, un mueble estrecho sirve de metáfora para hablar del espacio que tienen los dedos. En otra, el recorrido por la fábrica cuenta el origen de la marca. Las dos son videos con ideas distintas.</p></div>
+      <div class="block"><span class="marker format">Remeras · Cambia la ejecución</span><div class="storyboards"><figure><svg class="art format-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><rect class="paper" x="17" y="19" width="206" height="77" rx="6"/><path class="subtle" d="M85 24v67m69-67v67M30 79h42m27 0h42m27 0h42"/><g transform="translate(51 50) scale(1)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g><g transform="translate(120 50) scale(1)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g><g transform="translate(189 50) scale(1)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g></svg><figcaption>Testimonios en video</figcaption></figure><figure><svg class="art format-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="paper" d="M23 21h151q7 0 7 7v16q0 6-7 6H47L33 58v-8H23q-6 0-6-6V27q0-6 6-6Z"/><path class="paper" d="M69 59h147q6 0 6 6v17q0 6-6 6h-10v9l-14-9H69q-6 0-6-6V65q0-6 6-6Z"/><path class="outline" d="M32 31h18m-18 8h97m-48 30h18m-18 8h96"/></svg><figcaption>Reseñas en una placa</figcaption></figure></div><p>Una pieza combina varios testimonios en video. Otra reúne reseñas en una placa. Ambas usan la experiencia de clientes para dar confianza, con recursos visuales distintos.</p></div>
+      <p class="muted">Los dibujos recrean la idea de cada referencia. Para medir el efecto de un cambio, armá tu propia comparación dejando las otras variables lo más estables posible.</p>
     </div>
   </section>
   <section class="chapter" id="orden">
@@ -131,17 +161,17 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
     <figure class="figure">
       <ol class="sequence">
         <li class="block product">
-          <span class="marker">Producto</span>
+          <svg class="art product-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><g transform="translate(53 59) scale(0.55)"><path class="soft" d="M-24 38V-3q0-24 24-24T24-3v41Z"/><path class="outline" d="M-25 36V0a25 25 0 0150 0v36a6 6 0 01-6 6h-38a6 6 0 01-6-6ZM-9-23v-5a9 9 0 0118 0v5M-17 13h34v16a5 5 0 01-5 5h-24a5 5 0 01-5-5Zm2 6h30M9 19v4"/><path class="subtle" d="M-17 1q17-20 34 0"/></g><g transform="translate(120 54) scale(0.84)"><path class="soft" d="M-24 38V-3q0-24 24-24T24-3v41Z"/><path class="outline" d="M-25 36V0a25 25 0 0150 0v36a6 6 0 01-6 6h-38a6 6 0 01-6-6ZM-9-23v-5a9 9 0 0118 0v5M-17 13h34v16a5 5 0 01-5 5h-24a5 5 0 01-5-5Zm2 6h30M9 19v4"/><path class="subtle" d="M-17 1q17-20 34 0"/></g><g transform="translate(187 59) scale(0.55)"><path class="soft" d="M-24 38V-3q0-24 24-24T24-3v41Z"/><path class="outline" d="M-25 36V0a25 25 0 0150 0v36a6 6 0 01-6 6h-38a6 6 0 01-6-6ZM-9-23v-5a9 9 0 0118 0v5M-17 13h34v16a5 5 0 01-5 5h-24a5 5 0 01-5-5Zm2 6h30M9 19v4"/><path class="subtle" d="M-17 1q17-20 34 0"/></g><rect class="subtle" x="92" y="20" width="56" height="75" rx="8"/><circle class="accent" cx="148" cy="25" r="8"/><path d="m145 25 2 2 4-4" stroke="#090617" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span class="marker">Producto</span>
           <h3>¿Qué convierte en pauta?</h3>
           <p class="muted">El producto es lo que el cliente compra. Si todavía no sabés cuál puede vender con un costo que te sirva, probá productos antes de dedicar tiempo a producir muchas versiones de un mismo anuncio.</p>
         </li>
         <li class="block angle">
-          <span class="marker">Ángulo</span>
+          <svg class="art angle-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><path class="subtle" d="M36 60h168"/><circle class="paper" cx="45" cy="60" r="19"/><circle class="paper" cx="120" cy="60" r="28"/><circle class="paper" cx="194" cy="60" r="19"/><g transform="translate(45 61) scale(0.67)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g><g transform="translate(120 61) scale(1)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g><g transform="translate(194 61) scale(0.67)"><circle class="outline" cy="-8" r="7"/><path class="outline" d="M-13 12q0-12 13-12t13 12"/></g><circle class="outline" cx="120" cy="60" r="34"/><path class="subtle" d="M120 17v10m43 33h-9m-34 43v-9m-43-34h9"/></svg><span class="marker">Ángulo</span>
           <h3>¿Qué motivo mueve la compra?</h3>
           <p class="muted">El mensaje filtra a quién atraés. Con el producto validado, probá dolores, deseos u objeciones distintos y buscá cuáles traen personas con intención de comprar.</p>
         </li>
         <li class="block format">
-          <span class="marker">Formato</span>
+          <svg class="art format-art" viewBox="0 0 240 118" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path class="gridline" d="M0 93h240M60 0v118m60-118v118m60-118v118"/><g transform="translate(67 59) scale(.85)"><rect class="paper" x="-35" y="-23" width="70" height="46" rx="6"/><path class="outline" d="m-5-8 13 8L-5 8z"/><path class="subtle" d="M-25 16h50"/></g><g transform="translate(173 59) scale(.85)"><rect class="paper" x="-36" y="-17" width="67" height="42" rx="6"/><rect class="paper" x="-30" y="-24" width="67" height="42" rx="6"/><path class="outline" d="M-18-1h20m-20 7h34m-34-14h12"/><circle class="accent" cx="24" cy="-8" r="3"/></g><path class="outline" d="M107 58h25m-8-7 8 7-8 7"/></svg><span class="marker">Formato</span>
           <h3>¿Cómo mostrás mejor esa idea?</h3>
           <p class="muted">Con producto y ángulo validados, probá otra forma de contarlo o demostrarlo. El test se apoya en dos cosas que ya mostraron resultados.</p>
         </li>
@@ -154,9 +184,9 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
     <p>Antes de producir, escribí qué querés aprender. Cada comparación tiene su propia hipótesis. Podés correr varios tests en paralelo si sabés qué cambia en cada uno. Para leerlos, compará piezas con una oportunidad similar de mostrarse y vender.</p>
     <figure class="figure">
       <dl class="test-matrix">
-        <div class="test-row"><dt class="product">Producto</dt><dd><b>Cambiás</b>Mochila urbana A → mochila urbana B.</dd><dd><b>Mantenés</b>Protección de la compu y demo con manos. Cada producto lleva a su ficha.</dd></div>
-        <div class="test-row"><dt class="angle">Ángulo</dt><dd><b>Cambiás</b>Proteger la compu → sacar la SUBE rápido.</dd><dd><b>Mantenés</b>Mochila A y demo con manos.</dd></div>
-        <div class="test-row"><dt class="format">Formato</dt><dd><b>Cambiás</b>Demo con manos → carrusel.</dd><dd><b>Mantenés</b>Mochila A y el ángulo de proteger la compu.</dd></div>
+        <div class="test-row"><dt class="product">Producto</dt><dd><div class="test-cell"><span class="marker">Cambiás</span><div class="ab-pair"><svg class="art product-art" viewBox="0 0 132 70" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(66 32) scale(0.72)"><path class="soft" d="M-24 38V-3q0-24 24-24T24-3v41Z"/><path class="outline" d="M-25 36V0a25 25 0 0150 0v36a6 6 0 01-6 6h-38a6 6 0 01-6-6ZM-9-23v-5a9 9 0 0118 0v5M-17 13h34v16a5 5 0 01-5 5h-24a5 5 0 01-5-5Zm2 6h30M9 19v4"/><path class="subtle" d="M-17 1q17-20 34 0"/></g></svg><span aria-hidden="true">→</span><svg class="art product-art" viewBox="0 0 132 70" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(66 34)"><rect class="soft" x="-21" y="-22" width="42" height="45" rx="6"/><rect class="outline" x="-21" y="-22" width="42" height="45" rx="6"/><path class="outline" d="M-7-22v-5H7v5M-20-10h40M-13 2h26v11h-26zm0 5h26"/></g></svg></div><span class="test-change">A, mochila urbana → B, mochila urbana</span></div></dd><dd><b>Mantenés</b>Protección de la compu y demo con manos. Cada producto lleva a su ficha.</dd></div>
+        <div class="test-row"><dt class="angle">Ángulo</dt><dd><div class="test-cell"><span class="marker">Cambiás</span><div class="ab-pair"><svg class="art angle-art" viewBox="0 0 132 70" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(66 36) scale(.82)"><rect class="soft" x="-28" y="-22" width="56" height="36" rx="4"/><rect class="outline" x="-28" y="-22" width="56" height="36" rx="4"/><path class="outline" d="M-35 18h70l-5 6h-60zm30 2H5"/><path class="subtle" d="M-17-9h34m-34 7H4"/></g></svg><span aria-hidden="true">→</span><svg class="art angle-art" viewBox="0 0 132 70" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(67 39) scale(.78)"><path class="outline" d="M-29-20v41q0 9 9 9h40q9 0 9-9v-41M-27 8h54m-1 1-6 8"/><path class="subtle" d="M-20 21h20"/></g><g transform="translate(66 26) scale(.62) rotate(-12)"><rect class="soft" x="-24" y="-14" width="48" height="29" rx="5"/><rect class="outline" x="-24" y="-14" width="48" height="29" rx="5"/><path class="outline" d="M-17-5h11m-11 8h26m3-6q9 0 5 8"/></g></svg></div><span class="test-change">A, proteger la compu → B, sacar la SUBE rápido</span></div></dd><dd><b>Mantenés</b>Mochila A y demo con manos.</dd></div>
+        <div class="test-row"><dt class="format">Formato</dt><dd><div class="test-cell"><span class="marker">Cambiás</span><div class="ab-pair"><svg class="art format-art" viewBox="0 0 132 70" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(66 35)"><rect class="paper" x="-35" y="-23" width="70" height="46" rx="6"/><path class="outline" d="m-5-8 13 8L-5 8z"/><path class="subtle" d="M-25 16h50"/></g></svg><span aria-hidden="true">→</span><svg class="art format-art" viewBox="0 0 132 70" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><g transform="translate(66 35)"><rect class="paper" x="-36" y="-17" width="67" height="42" rx="6"/><rect class="paper" x="-30" y="-24" width="67" height="42" rx="6"/><path class="outline" d="M-18-1h20m-20 7h34m-34-14h12"/><circle class="accent" cx="24" cy="-8" r="3"/></g></svg></div><span class="test-change">A, demo con manos → B, carrusel</span></div></dd><dd><b>Mantenés</b>Mochila A y el ángulo de proteger la compu.</dd></div>
       </dl>
       <figcaption>Ejemplo ficticio. Usá un ángulo y un formato que ya funcionen para comparar productos cuando sean aplicables a ambos. Si empezás sin historial, usá ejecuciones simples y comparables.</figcaption>
     </figure>
@@ -179,6 +209,6 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
     <p class="callout">Antes de grabar tu próximo anuncio, completá esta frase. «Quiero saber si ___ funciona mejor que ___. Para compararlos voy a mantener ___».</p>
   </section>
 </main>
-<footer class="wrap">Growin Academy · Metodología de testeo de anuncios · Versión 1.0</footer>
+<footer class="wrap">Growin Academy · Metodología de testeo de anuncios · Versión 1.1</footer>
 </body>
 </html>
