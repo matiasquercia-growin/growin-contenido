@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="El método Growin para decidir qué testear en tus anuncios de ecommerce: producto, ángulo publicitario y formato.">
+<title>Qué testear en tus anuncios | Growin Academy</title>
+<style>
+:root{color-scheme:dark;--bg:#090617;--panel:#181036;--card:#211644;--canvas:#100b25;--line:#44366a;--ink:#f6f2ff;--muted:#c6bddb;--mint:#56e0bb;--violet:#c0a5ff;--gold:#f5d08a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Montserrat,Inter,system-ui,sans-serif;overflow-wrap:anywhere}
+.wrap{width:min(100% - 28px,1136px);margin-inline:auto}
+header{background:radial-gradient(ellipse at 82% 0%,#2c1952,transparent 65%);border-bottom:1px solid var(--line)}
+.masthead{padding:clamp(22px,5vw,48px) 0 clamp(28px,6vw,60px)}
+.brand{color:var(--mint);font-size:.88rem;font-weight:900;letter-spacing:.13em}
+h1,h2,h3{margin:0;line-height:1.14;letter-spacing:-.035em}
+h1{font-size:clamp(2.55rem,8vw,5.7rem);margin:clamp(20px,5vw,48px) 0 14px;max-width:15ch}
+h1 span{color:var(--mint)}
+h2{font-size:clamp(1.65rem,4.4vw,2.85rem);margin-bottom:14px}
+h3{font-size:1.15rem;margin-bottom:6px}
+p{margin:0 0 14px;max-width:72ch}
+.lead{color:var(--muted);font-size:clamp(1.05rem,2.4vw,1.35rem);max-width:54ch}
+a{color:var(--mint);text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--mint);outline-offset:4px}
+nav ul{padding:0;margin:22px 0 0;display:flex;flex-wrap:wrap;gap:7px;list-style:none}
+nav a{display:flex;align-items:center;min-height:44px;padding:6px 11px;border:1px solid var(--line);border-radius:8px;background:var(--canvas);text-decoration:none}
+nav a:hover{border-color:var(--mint)}
+main{padding:20px 0 8px}
+.chapter{border:1px solid var(--line);background:var(--panel);border-radius:20px;padding:clamp(15px,4vw,38px);margin-bottom:16px;scroll-margin-top:12px}
+.figure{margin:16px 0 0;padding:clamp(10px,2.6vw,24px);background:var(--canvas);border:1px solid var(--line);border-radius:14px}
+figcaption,.muted{color:var(--muted)}
+figcaption{margin-top:12px;font-size:.9rem}
+.grid,.sequence,.compare{display:grid;padding:0;margin:0;list-style:none;gap:10px}
+.grid,.sequence{grid-template-columns:repeat(3,minmax(0,1fr))}
+.compare{grid-template-columns:repeat(2,minmax(0,1fr))}
+.block{min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:13px}
+.block strong,.example strong{display:block}
+.block p:last-child,.example p:last-child{margin-bottom:0}
+.marker{display:block;font-size:.79rem;font-weight:850;letter-spacing:.07em;text-transform:uppercase;margin-bottom:5px}
+.product{color:var(--mint)}
+.angle{color:var(--violet)}
+.format{color:var(--gold)}
+.sequence{gap:28px}
+.sequence li{position:relative;border-top:3px solid}
+.sequence li:not(:last-child)::after{content:"→";position:absolute;color:var(--muted);right:-24px;top:50%;transform:translateY(-50%);font-weight:800}
+.sequence h3{color:var(--ink)}
+.sample{margin-top:16px}
+.example{padding:10px 12px;border-left:3px solid var(--violet);background:var(--card)}
+.example + .example{margin-top:8px}
+.example p{margin:0}
+.example small{color:var(--muted);display:block;margin-bottom:3px}
+.test-matrix{display:grid;gap:8px;margin:0}
+.test-row{margin:0;padding:11px 12px;display:grid;grid-template-columns:minmax(80px,.75fr) minmax(0,1.2fr) minmax(0,1.4fr);gap:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.test-row dt{font-weight:800}
+.test-row dd{margin:0;color:var(--muted);min-width:0}
+.test-row dd b{display:block;font-size:.8rem;color:var(--ink)}
+.callout{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--mint);border-radius:0 8px 8px 0;background:#123d36;color:#e5fff6}
+details{margin-top:9px;border:1px solid var(--line);border-radius:9px;background:var(--canvas);padding:0 12px}
+summary{padding:11px 0;min-height:44px;cursor:pointer;font-weight:750}
+details p{margin-bottom:12px;color:var(--muted)}
+footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
+@media(max-width:680px){
+  .grid,.sequence,.compare,.test-row{grid-template-columns:1fr}
+  .sequence{gap:24px}
+  .sequence li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-24px;transform:translateX(50%)}
+}
+@media print{
+  @page{margin:13mm}
+  *{color:#151021!important;background:white!important}
+  body{font-size:10.5pt}
+  .wrap{width:100%}
+  nav{display:none}
+  .figure,details{break-inside:avoid}
+  details:not([open])>p{display:block}
+}
+.example-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+.example-pair h3,.example-pair>p{grid-column:1/-1;margin:0}
+@media(max-width:680px){.example-pair{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap masthead">
+    <div class="brand">GROWIN / ACADEMY</div>
+    <h1>¿Qué testear en <span>tus anuncios?</span></h1>
+    <p class="lead">Cómo decidir entre producto, ángulo publicitario y formato. Podés aplicar el método en etapa 1 o en cualquier estructura que uses para testear.</p>
+    <nav aria-label="Temas de la clase">
+      <ul>
+        <li><a href="#angulo-formato">Ángulo y formato</a></li>
+        <li><a href="#orden">Por qué ese orden</a></li>
+        <li><a href="#prueba">Cómo armar el test</a></li>
+        <li><a href="#ejercicio">Ejercicio</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="wrap">
+  <section class="chapter" id="angulo-formato">
+    <h2>Ángulo publicitario y formato</h2>
+    <p>Elegí un anuncio y contestá tres preguntas. ¿Qué vendés? ¿De qué querés convencer a la persona? ¿Cómo le mostrás esa idea?</p>
+    <figure class="figure">
+      <ul class="grid">
+        <li class="block"><span class="marker product">Producto · Qué vendés</span><strong>Mochila urbana</strong></li>
+        <li class="block"><span class="marker angle">Ángulo · Qué querés transmitir</span><strong>La compu viaja protegida de las llaves</strong></li>
+        <li class="block"><span class="marker format">Formato · Cómo lo mostrás</span><strong>Demo con manos y planos detalle</strong></li>
+      </ul>
+      <figcaption>Ejemplo ficticio. Dos videos pueden usar formatos distintos, como una demo con voz en off y una persona hablando a cámara.</figcaption>
+    </figure>
+    <div class="compare sample">
+      <div class="example">
+        <small>Misma mochila y misma demo</small>
+        <strong>Cambiás el ángulo</strong>
+        <p>De proteger la compu a encontrar la SUBE rápido. Usá un problema distinto del mapa de empatía.</p>
+      </div>
+      <div class="example">
+        <small>Misma mochila y misma idea de protección</small>
+        <strong>Cambiás el formato</strong>
+        <p>De una demo con manos a un carrusel que muestra qué va en cada compartimento.</p>
+      </div>
+    </div>
+    <div class="example-pair" id="boveda">
+      <h3>Cómo leer una pieza de la bóveda</h3>
+      <div class="block"><span class="marker angle">Calzado · Cambia el mensaje</span><p>En una pieza, un mueble estrecho sirve de metáfora para hablar del espacio que tienen los dedos. En otra, el recorrido por la fábrica cuenta el origen de la marca. Las dos son videos con ideas distintas.</p></div>
+      <div class="block"><span class="marker format">Remeras · Cambia la ejecución</span><p>Una pieza combina varios testimonios en video. Otra reúne reseñas en una placa. Ambas usan la experiencia de clientes para dar confianza, con recursos visuales distintos.</p></div>
+      <p class="muted">Son referencias creativas. Para medir el efecto de un cambio, armá tu propia comparación dejando las otras variables lo más estables posible.</p>
+    </div>
+  </section>
+  <section class="chapter" id="orden">
+    <h2>Por qué el orden es producto → ángulo → formato</h2>
+    <p>Cada respuesta te deja una variable con evidencia para el próximo test. La prioridad depende de lo que ya sabés que funciona con tu tienda.</p>
+    <figure class="figure">
+      <ol class="sequence">
+        <li class="block product">
+          <span class="marker">Producto</span>
+          <h3>¿Qué convierte en pauta?</h3>
+          <p class="muted">El producto es lo que el cliente compra. Si todavía no sabés cuál puede vender con un costo que te sirva, probá productos antes de dedicar tiempo a producir muchas versiones de un mismo anuncio.</p>
+        </li>
+        <li class="block angle">
+          <span class="marker">Ángulo</span>
+          <h3>¿Qué motivo mueve la compra?</h3>
+          <p class="muted">El mensaje filtra a quién atraés. Con el producto validado, probá dolores, deseos u objeciones distintos y buscá cuáles traen personas con intención de comprar.</p>
+        </li>
+        <li class="block format">
+          <span class="marker">Formato</span>
+          <h3>¿Cómo mostrás mejor esa idea?</h3>
+          <p class="muted">Con producto y ángulo validados, probá otra forma de contarlo o demostrarlo. El test se apoya en dos cosas que ya mostraron resultados.</p>
+        </li>
+      </ol>
+      <figcaption>Si ya tenés un producto y un ángulo que venden de forma repetida, podés arrancar por formato. Si cambia la temporada y tus productos habituales pierden tracción, volvé a revisar qué producto conviene pautar.</figcaption>
+    </figure>
+  </section>
+  <section class="chapter" id="prueba">
+    <h2>Una variable por prueba</h2>
+    <p>Antes de producir, escribí qué querés aprender. Cada comparación tiene su propia hipótesis. Podés correr varios tests en paralelo si sabés qué cambia en cada uno. Para leerlos, compará piezas con una oportunidad similar de mostrarse y vender.</p>
+    <figure class="figure">
+      <dl class="test-matrix">
+        <div class="test-row"><dt class="product">Producto</dt><dd><b>Cambiás</b>Mochila urbana A → mochila urbana B.</dd><dd><b>Mantenés</b>Protección de la compu y demo con manos. Cada producto lleva a su ficha.</dd></div>
+        <div class="test-row"><dt class="angle">Ángulo</dt><dd><b>Cambiás</b>Proteger la compu → sacar la SUBE rápido.</dd><dd><b>Mantenés</b>Mochila A y demo con manos.</dd></div>
+        <div class="test-row"><dt class="format">Formato</dt><dd><b>Cambiás</b>Demo con manos → carrusel.</dd><dd><b>Mantenés</b>Mochila A y el ángulo de proteger la compu.</dd></div>
+      </dl>
+      <figcaption>Ejemplo ficticio. Usá un ángulo y un formato que ya funcionen para comparar productos cuando sean aplicables a ambos. Si empezás sin historial, usá ejecuciones simples y comparables.</figcaption>
+    </figure>
+    <p class="callout">Registrá producto, ángulo, formato y resultado. Mirá las compras y si el costo por compra te sirve. Los clics o carritos ayudan a diagnosticar, y una venta aislada es una señal inicial. Buscá que el resultado se repita antes de dar por validada una variable.</p>
+  </section>
+  <section class="chapter" id="ejercicio">
+    <h2>¿Qué testearías primero?</h2>
+    <details>
+      <summary>Tenés varios productos, pero todavía ninguno vendió de forma consistente con anuncios.</summary>
+      <p>Testeá producto. Elegí candidatos con señales de demanda y margen para pautar. Usá un mensaje aplicable a los candidatos y un formato simple.</p>
+    </details>
+    <details>
+      <summary>La mochila vende, pero todavía no encontraste un motivo de compra que se repita.</summary>
+      <p>Testeá ángulo. Mantené la mochila y un formato fácil de producir. Convertí cada problema del mapa de empatía en una idea para un anuncio.</p>
+    </details>
+    <details>
+      <summary>La mochila vende y el ángulo de protección ya funcionó en varias piezas.</summary>
+      <p>Testeá formato. Conservá el producto y la idea de protección. Pasá de la demo al carrusel y compará cómo rinde la nueva ejecución.</p>
+    </details>
+    <p class="callout">Antes de grabar tu próximo anuncio, completá esta frase. «Quiero saber si ___ funciona mejor que ___. Para compararlos voy a mantener ___».</p>
+  </section>
+</main>
+<footer class="wrap">Growin Academy · Metodología de testeo de anuncios · Versión 1.0</footer>
+</body>
+</html>
