@@ -94,6 +94,33 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
   main:has(#mapa:target)>.chapter:not(#mapa){display:none}
   .map-notes{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Vista de estructura de campaña, inspirada en el Administrador de anuncios */
+.manager-preview{margin:16px 0 0;padding:clamp(10px,2vw,20px);border:1px solid var(--line);border-radius:14px;background:var(--visual)}
+.manager-ui{background:#fff;color:#182638;border:1px solid #c6d4e3;border-radius:10px;overflow:hidden;color-scheme:light;font:14px/1.45 system-ui,sans-serif}
+.manager-top{display:flex;align-items:center;gap:10px;padding:12px 15px;border-bottom:1px solid #dbe4ee;background:#f5f8fc;font-weight:700}
+.manager-top svg{width:24px;height:24px;flex:none;color:#0866ff}
+.manager-top small{margin-left:auto;color:#526477;font-size:11px;font-weight:600;text-align:right}
+.manager-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#eef4fb;border-bottom:1px solid #dbe4ee}
+.manager-levels span{padding:10px 12px;font-weight:700;color:#31567d;display:flex;align-items:center;gap:6px}
+.manager-levels span:not(:last-child){border-right:1px solid #dbe4ee}
+.manager-levels b{display:grid;place-items:center;min-width:20px;height:20px;border-radius:4px;background:#dbe9fa;color:#1758a4;font-size:12px}
+.manager-campaign{margin:12px;padding:12px;background:#e7f0fd;border:1px solid #9fc4fa;border-radius:7px;display:flex;align-items:center;gap:9px}
+.manager-campaign svg,.manager-set svg,.manager-ad svg{width:18px;height:18px;flex:none;color:#1764c5}
+.manager-campaign strong,.manager-set strong,.manager-ad strong{display:block;font-size:13px}
+.manager-campaign small,.manager-set small,.manager-ad small{display:block;color:#4b6077;font-size:11px}
+.manager-groups{display:grid;gap:10px;margin:0 12px 12px 24px;padding-left:14px;border-left:2px solid #cbd7e5}
+.manager-group{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);border:1px solid #dbe4ee;border-radius:7px;position:relative;min-width:0}
+.manager-group::before{content:"";position:absolute;left:-16px;top:23px;width:15px;border-top:2px solid #cbd7e5}
+.manager-set{display:flex;align-items:flex-start;gap:8px;padding:12px;background:#f4f7fb;border-radius:7px 0 0 7px;min-width:0}
+.manager-ads{list-style:none;margin:0;padding:0;border-left:1px solid #dbe4ee;min-width:0}
+.manager-ad{display:flex;align-items:center;gap:9px;padding:8px 12px;min-width:0}
+.manager-ad:not(:last-child){border-bottom:1px solid #e3eaf1}
+.manager-ad .ad-label{margin-left:auto;font-size:11px;font-weight:700;color:#1764c5;background:#edf5ff;border-radius:4px;padding:2px 7px;flex:none}
+.manager-preview figcaption{margin:12px 0 0;color:var(--muted);font-size:.92rem}
+@media(max-width:650px){.manager-top{padding:10px}.manager-top small{max-width:12ch}.manager-levels span{padding:7px 5px;font-size:11px;gap:4px}.manager-levels b{min-width:16px;height:16px}.manager-groups{margin-left:17px;padding-left:10px}.manager-group{grid-template-columns:1fr}.manager-group::before{left:-12px;width:11px}.manager-set{border-radius:7px 7px 0 0;padding:9px}.manager-ads{border-left:0;border-top:1px solid #dbe4ee;padding-left:10px}.manager-ad{padding:7px 9px}}
+@media print{.manager-preview,.manager-group{break-inside:avoid}.manager-ui{border:1px solid #999}}
+
 </style>
 </head>
 <body>
@@ -125,17 +152,39 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
       <li><strong>Qué repetís</strong>El best seller y los tres anuncios, cada uno con su propio ángulo.</li>
       <li><strong>A dónde va el clic</strong>Directo a la ficha del producto anunciado.</li>
     </ul>
-    <figure class="matrix">
-      <table>
-        <caption>Tres conjuntos ilustrativos con el mismo paquete de anuncios</caption>
-        <thead><tr><th scope="col">Conjunto</th><th scope="col"><abbr title="Anuncio A">A</abbr></th><th scope="col"><abbr title="Anuncio B">B</abbr></th><th scope="col"><abbr title="Anuncio C">C</abbr></th></tr></thead>
-        <tbody>
-        <tr><th scope="row">Interés 1</th><td><span>A</span></td><td><span>B</span></td><td><span>C</span></td></tr>
-        <tr><th scope="row">Interés 2</th><td><span>A</span></td><td><span>B</span></td><td><span>C</span></td></tr>
-        <tr><th scope="row">Interés 3</th><td><span>A</span></td><td><span>B</span></td><td><span>C</span></td></tr>
-        </tbody>
-      </table>
-      <figcaption class="shared">A, B y C son tres anuncios del mismo producto. Los tres llevan a la misma ficha.</figcaption>
+    <figure class="manager-preview">
+      <div class="manager-ui" aria-label="Vista ilustrativa de la estructura de campaña">
+        <div class="manager-top"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 9h10M7 13h6"/></svg><span>Administrador de anuncios</span><small>Vista ilustrativa · Borrador</small></div>
+        <div class="manager-levels"><span><b>1</b> Campaña</span><span><b>3</b> Conjuntos</span><span><b>9</b> Anuncios</span></div>
+        <div class="manager-campaign"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18v14H3zM7 9h10M7 13h6"/></svg><div><strong>ETAPA 0 | Mochila urbana</strong><small>Campaña de ejemplo · Comparación de intereses</small></div></div>
+        <div class="manager-groups">
+          <div class="manager-group">
+            <div class="manager-set"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div><strong>Interés 1</strong><small>Conjunto de anuncios</small></div></div>
+            <ul class="manager-ads" aria-label="Anuncios del interés 1">
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio A · Protección</strong><small>Mochila urbana</small></div><span class="ad-label">A</span></li>
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio B · Acceso rápido</strong><small>Mochila urbana</small></div><span class="ad-label">B</span></li>
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio C · Comodidad</strong><small>Mochila urbana</small></div><span class="ad-label">C</span></li>
+            </ul>
+          </div>
+          <div class="manager-group">
+            <div class="manager-set"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div><strong>Interés 2</strong><small>Conjunto de anuncios</small></div></div>
+            <ul class="manager-ads" aria-label="Anuncios del interés 2">
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio A · Protección</strong><small>Mochila urbana</small></div><span class="ad-label">A</span></li>
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio B · Acceso rápido</strong><small>Mochila urbana</small></div><span class="ad-label">B</span></li>
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio C · Comodidad</strong><small>Mochila urbana</small></div><span class="ad-label">C</span></li>
+            </ul>
+          </div>
+          <div class="manager-group">
+            <div class="manager-set"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div><strong>Interés 3</strong><small>Conjunto de anuncios</small></div></div>
+            <ul class="manager-ads" aria-label="Anuncios del interés 3">
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio A · Protección</strong><small>Mochila urbana</small></div><span class="ad-label">A</span></li>
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio B · Acceso rápido</strong><small>Mochila urbana</small></div><span class="ad-label">B</span></li>
+              <li class="manager-ad"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18m-13 6h8"/></svg><div><strong>Anuncio C · Comodidad</strong><small>Mochila urbana</small></div><span class="ad-label">C</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <figcaption>Así se organiza la campaña: un conjunto por interés y el mismo paquete de tres anuncios en cada uno. Son nueve anuncios en total, pero solo tres creativos distintos. Todos llevan a la ficha de la misma mochila. La vista es ilustrativa, no una captura real de Meta.</figcaption>
     </figure>
     <div class="map-notes">
       <p><strong>Evitá estos errores</strong>Productos nuevos, varios productos en el mismo test, varios dolores por anuncio y clics a categoría o home.</p>
@@ -144,10 +193,11 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
   </section>
   <section class="chapter" id="producto">
     <h2>¿Por qué arrancar con el best seller?</h2>
+    <p>Retomá el mismo producto que seleccionaste en la primera planilla. Para seguir el ejemplo de esta clase, vamos a usar una mochila urbana como best seller ficticio. No cambies de producto entre este ejercicio y el armado de la campaña.</p>
     <p>Elegí el producto que ya sabés que tu cliente compra. Si tenés varios candidatos, mirá el historial de ventas, la rentabilidad y el ticket. Con demanda observada, podés concentrar la prueba en cómo responden los distintos intereses.</p>
     <figure class="figure">
       <ul class="compare">
-        <li class="choice good"><strong>Best seller</strong><span>Ya tiene ventas. Arrancás con evidencia de demanda y comparás los intereses.</span></li>
+        <li class="choice good"><strong>Best seller · Mochila urbana</strong><span>En este ejemplo, ya tiene ventas. Arrancás con evidencia de demanda y comparás los intereses.</span></li>
         <li class="choice warn"><strong>Producto nuevo</strong><span>Todavía falta validar la demanda. Si no vende, quedan abiertas dos preguntas: qué público responde y si alguien quiere ese producto.</span></li>
       </ul>
       <figcaption>Si el best seller no vende en esta campaña, usá su historial como punto de partida y revisá primero la segmentación, el mensaje y la ficha.</figcaption>
@@ -213,6 +263,6 @@ footer{color:var(--muted);font-size:.88rem;padding:0 0 32px}
     <p><a href="#mapa">Volver al mapa visual</a></p>
   </section>
 </main>
-<footer class="wrap">Growin Academy · Método de campañas Meta Ads · Versión 1.1</footer>
+<footer class="wrap">Growin Academy · Método de campañas Meta Ads · Versión 1.2</footer>
 </body>
 </html>
