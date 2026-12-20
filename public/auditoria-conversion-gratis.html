@@ -281,6 +281,19 @@ details small{color:var(--green)}
 @keyframes redirect-progress{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .redirect-link{display:inline-flex;text-decoration:none;width:auto;margin:0 auto}
 </style>
+<script>
+(function(f,b,e,v,n,t,s){
+ if(f.fbq)return;
+ n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+ if(!f._fbq)f._fbq=n;
+ n.push=n;n.loaded=true;n.version='2.0';n.queue=[];
+ t=b.createElement(e);t.async=true;t.src=v;
+ s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s);
+})(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('set','autoConfig',false,'406777899723812');
+fbq('init','406777899723812');
+fbq('trackSingle','406777899723812','PageView');
+</script>
 </head>
 <body>
 <main>
@@ -350,8 +363,8 @@ details small{color:var(--green)}
       </form>
       <div class="intro" id="success" hidden>
         <p class="kicker"><span><i class="spinner" aria-hidden="true"></i> Datos guardados</span></p>
-        <h1 id="done-title" tabindex="-1">Te llevamos a<br><em>WhatsApp</em></h1>
-        <p class="audience" role="status">Abrimos el chat con nuestro equipo en <b id="countdown">4</b> segundos.</p>
+        <h1 id="done-title" tabindex="-1">Estamos preparando<br><em>tu PDF</em></h1>
+        <p class="audience" role="status">Nuestro equipo te lo va a enviar por WhatsApp. Abrimos el chat en <b id="countdown">4</b> segundos.</p>
         <div class="redirect-progress" aria-hidden="true"><i></i></div>
         <a class="go redirect-link" id="wa-link" href="https://wa.me/5491127982750">Abrir WhatsApp ahora</a>
       </div>
@@ -414,6 +427,14 @@ details small{color:var(--green)}
       return !u.username && !u.password && /^(?:[a-z\d](?:[a-z\d-]{0,61}[a-z\d])?\.)+[a-z][a-z\d-]{1,62}$/i.test(u.hostname);
     } catch {return false}
   }
+  function metaEvent(kind,id){
+    try{
+      if(typeof window.fbq!=='function')return;
+      const data={content_name:'Auditoría gratuita',content_category:'Auditoría de conversión'};
+      if(kind==='store')window.fbq('trackSingleCustom','406777899723812','StoreURLSubmitted',data,{eventID:'store_'+id});
+      if(kind==='lead')window.fbq('trackSingle','406777899723812','Lead',data,{eventID:'lead_'+id});
+    }catch{}
+  }
   let sending = false;
   el('urlform').addEventListener('submit', async e => {
     e.preventDefault();
@@ -435,6 +456,7 @@ details small{color:var(--green)}
       });
       if(!response.ok || !(await response.json()).ok) throw new Error('save');
       sessionStorage.setItem('growin-audit-lead',JSON.stringify({id,tienda}));
+      metaEvent('store',id);
       const next = new URL(location.href);
       next.searchParams.set('paso','gracias');
       history.pushState({},'',next.pathname+next.search);
@@ -492,6 +514,7 @@ details small{color:var(--green)}
         method:'POST',body:new URLSearchParams({id:lead.id,name:nombre,phone:telefono})
       });
       if(!response.ok || !(await response.json()).ok) throw new Error('save');
+      metaEvent('lead',lead.id);
       const message='Hola, mi nombre es '+nombre+' y mi tienda es '+lead.tienda+'. Quiero reclamar mi auditoría gratuita y también el recurso de los prompts para mejorar las fotos de mis productos.';
       const link='https://wa.me/5491127982750?text='+encodeURIComponent(message);
       sessionStorage.setItem('growin-audit-wa',link);
