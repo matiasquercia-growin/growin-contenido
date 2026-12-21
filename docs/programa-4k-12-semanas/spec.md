@@ -16,23 +16,25 @@ Los primeros pasos de la hoja de ruta son los de Cliente Ideal: Cliente Ideal, T
 ## Ofertas
 Tres ofertas rigen el acceso a las sesiones de este programa. Todos los horarios son en America/Argentina/Buenos_Aires.
 
+Completar las planillas de Cliente Ideal y recibir el aprobado del CSM (ver "Estructura del programa") solo habilita a sumarse a las sesiones de grupo VIP/Mastermind a quien ya pagó esa oferta (VIP y/o Mastermind). No aplica a Evergreen: ese alumno no se suma a esos grupos pase lo que pase con las planillas.
+
 ### Evergreen (downsell)
-- 12 semanas, 12 sesiones de grupo. Una sola sesión: jueves 15hs ("4k en 12 semanas").
+- 12 semanas, 12 sesiones de grupo. Una sola sesión, siempre: jueves 15hs ("4k en 12 semanas"). No hay desbloqueo de más sesiones, complete o no las planillas.
 - El alumno entra con fecha de inicio (cuando se suma al grupo) y fecha de fin (cuando se cumple la sesión 12).
 - Al llegar la fecha de fin, se corta tanto el acceso a la sesión como el soporte por WhatsApp con su CSM.
 
 ### Grupo VIP (oferta principal)
-- Arranca igual que Evergreen: solo la sesión de jueves 15hs ("4k en 12 semanas"), hasta completar los pasos de las planillas de Cliente Ideal (ver "Estructura del programa").
-- Cuando el CSM da el aprobado de esas planillas, se desbloquean las demás sesiones y el alumno pasa al grupo VIP.
-- Sesiones del grupo VIP (links al Meet, se van compartiendo):
+- El alumno ya pagó esta oferta. Arranca con acceso solo a la sesión de jueves 15hs ("4k en 12 semanas"), hasta completar los pasos de las planillas de Cliente Ideal.
+- Cuando el CSM da el aprobado de esas planillas, se lo suma al grupo VIP y se le desbloquean las demás sesiones que ya pagó:
   - Martes 15hs — Estrategia.
   - Miércoles 10hs — Tiendanube (dudas de Tiendanube y aplicaciones).
   - Miércoles 18hs — Contenido (contenidos para los anuncios).
   - Jueves 15hs — Grupo "4k en 12 semanas" (la misma sesión de Evergreen).
   - Viernes 17hs — Meta Ads (configuración y todo lo que compete a Meta Ads).
+- Los links al Meet de cada sesión se van compartiendo.
 
 ### Mastermind (oferta más cara)
-- Incluye todo lo del grupo VIP, más entregables 1 a 1.
+- El alumno ya pagó esta oferta: al aprobarle las planillas se lo suma al grupo VIP (todas sus sesiones) más entregables 1 a 1.
 - Diferencia principal respecto al VIP: una sesión extra de estrategia con Matías los miércoles 14hs.
 - Alumnos "fríos" (entran por llamada, nunca consumieron antes un programa de Growin): se les vende un entregable 1 a 1 con el CSM (o con otro CSM) para acelerar la fase 1 — armado de Cliente Ideal y Mapa de Empatía de ofertas.
 - Alumnos que ya venían de otro programa de Growin: no tienen nada especial adicional en el contenido, solo un descuento en el pago.
