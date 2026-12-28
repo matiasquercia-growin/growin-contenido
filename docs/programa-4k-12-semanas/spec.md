@@ -13,6 +13,11 @@ Hoja de ruta con pasos secuenciales (ver módulo → completar planilla/acción)
 
 Objetivo de la hoja de ruta: lograr 4k de facturación "en automático" con la tienda online, mediante anuncios de Meta.
 
+Los recursos que se comparten al alumno en cada paso no viven en este repo, sino en:
+- **Teoría**: los pasos "Ver módulo/capítulo ..." son videos alojados en **Skool**.
+- **Planillas**: los pasos "Completar planilla ..." son Google Sheets que completa el alumno (los links exactos están en la Hoja de ruta de arriba).
+- Hay además algunos pasos que son acciones/herramientas puntuales (Canva, apps a instalar, Loom), que se detallan igual en cada paso de abajo.
+
 ### Pasos 0 a 32 (lineales)
 0. Ver módulo "Bienvenida".
 1. Ver módulo "Contexto y Bases del Negocio".
