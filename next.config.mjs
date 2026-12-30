@@ -9,6 +9,8 @@ export default {
   },
   async rewrites() {
     return [
+      { source: '/clase-2027', destination: '/clase-2027/index.html' },
+      { source: '/clase-2027/gracias', destination: '/clase-2027/gracias.html' },
       { source: '/presentaciones', destination: '/presentaciones/index.html' },
       { source: '/fechas-especiales', destination: '/fechas-especiales/index.html' },
       { source: '/fechas-especiales/calculadora', destination: '/fechas-especiales/calculadora.html' },
