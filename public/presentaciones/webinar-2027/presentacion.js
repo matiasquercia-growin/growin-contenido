@@ -70,10 +70,27 @@ document.querySelectorAll('dialog').forEach(dialog=>{
 });
 document.querySelectorAll('.shot').forEach(button=>button.onclick = () => {
   const shot = button.querySelector('img');
-  $('#zoom img').src = shot.currentSrc || shot.src;
+  const zoom = $('#zoom');
+  const view = $('.zoom-view');
+  zoom.classList.remove('closeup');
+  $('#more').textContent='+';
+  $('#more').title='Acercar la captura';
+  $('#more').setAttribute('aria-label',$('#more').title);
+  $('#zoom img').src = button.dataset.full || shot.currentSrc || shot.src;
+  view.scrollTo(0,0);
   $('#zoom img').alt = shot.alt;
   $('#zoom').showModal();
 });
+$('#more').onclick = () => {
+  const image=$('#zoom img'), view=$('.zoom-view');
+  const active=$('#zoom').classList.toggle('closeup');
+  view.classList.toggle('landscape',image.naturalWidth>image.naturalHeight);
+  $('#more').textContent=active?'−':'+';
+  $('#more').title=active?'Ver captura completa':'Acercar la captura';
+  $('#more').setAttribute('aria-label',$('#more').title);
+  view.scrollTo(0,0);
+};
+$('.zoom-view').onclick=()=>{if(!$('#zoom').classList.contains('closeup')) $('#zoom').close()};
 function full(){ return document.fullscreenElement || root.classList.contains('immersive') }
 function updateFull(){
   const label = full() ? 'Salir de pantalla completa' : 'Pantalla completa';

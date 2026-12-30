@@ -320,6 +320,132 @@ nav button,#next,#prev{height:33px}
 .year-plot img{height:18.5dvh}
 .year-total img{height:9.5dvh}
 }
+/* Resultados con los paneles de cada período */
+.context .evidence{gap:1.95cqw}
+.context .evidence figcaption{font-size:1.55cqw;margin-bottom:.64cqw}
+.context figcaption span{font-weight:540;color:var(--soft);font-size:1.16cqw;margin-left:auto;letter-spacing:0}
+.context .evidence .shot{padding:.12cqw}
+.history .content{gap:2.1cqw}
+.history h1,.maria h1{font-size:3.52cqw}
+.history .panels{display:grid;grid-template-columns:1fr 1fr;gap:4.2cqw;width:100%}
+.panels figure{display:flex;gap:2cqw;align-items:center;text-align:left}
+.panels .shot,.full-panel .shot{width:auto;flex:none;overflow:hidden;border-radius:.72cqw}
+.panels .shot img,.full-panel .shot img{height:28.5cqw;width:auto;max-width:100%;object-fit:contain}
+.panels figcaption{display:grid;gap:.46cqw;min-width:0;align-content:center}
+.panels figcaption span{font-weight:650;color:var(--lav);font-size:1.85cqw}
+.panels figcaption small{font-size:1.19cqw;color:var(--soft)}
+.panels figcaption b{color:var(--mint);font-size:3cqw;line-height:1.15;letter-spacing:-.05em;margin-top:.6cqw}
+.panels figcaption em{font-weight:600;font-size:2.2cqw;letter-spacing:-.04em;font-style:normal}
+.goals-line{border-top:1px solid var(--line);padding-top:1.7cqw;width:100%;display:flex;align-items:center;justify-content:space-between;font-size:1.5cqw}
+.goals-line b{color:white;margin-left:.35cqw;font-size:1.8cqw}
+.goals-line p:last-child b{color:var(--mint)}
+.annual .panels{grid-template-columns:47% 1fr;gap:2.5cqw}
+.annual .shot img{height:34cqw}
+.annual figcaption span{font-size:2.16cqw}
+.annual figcaption b{font-size:2.79cqw}
+.annual figcaption em{font-size:1.96cqw}
+.sector .content{gap:2cqw}
+.sector .kicker{margin-bottom:-1.1cqw}
+.sector .comparison figcaption{font-size:2cqw}
+.wide .shot{width:72cqw}
+.wide .content{gap:1.3cqw}
+.maria .content{gap:1.8cqw}
+.three-months{display:grid;gap:1cqw;width:100%;text-align:left}
+.three-months figure{display:grid;grid-template-columns:39% 1fr;gap:2cqw;align-items:center}
+.three-months figure+figure{padding-top:1cqw;border-top:1px solid var(--line)}
+.three-months .shot{border-radius:.5cqw}
+.three-months figcaption{display:grid;gap:.2cqw;line-height:1.25}
+.three-months figcaption p{font-size:1.62cqw;letter-spacing:-.02em;font-weight:650;color:var(--white)}
+.three-months figcaption p span{font-weight:550;color:var(--soft)}
+.three-months b{font-size:2.44cqw;color:var(--mint);letter-spacing:-.04em}
+.three-months small{font-size:1.38cqw;color:var(--soft)}
+.three-months small strong{font-weight:650;color:white}
+.full-panel .content{display:grid;grid-template-columns:30% 1fr;gap:5cqw;align-items:center;padding:2.5cqw 7cqw 0 10cqw}
+.full-panel .shot{justify-self:center}
+.full-panel .shot img{height:42cqw}
+.full-panel .kicker{font-size:1.27cqw;letter-spacing:.044em;margin-bottom:1.5cqw}
+.full-panel h1{font-size:3.9cqw}
+.full-panel .ask{font-size:2.22cqw;line-height:1.31;margin-top:2.5cqw;padding-top:2.12cqw;border-top:1px solid var(--line);text-wrap:balance}
+.fact,.metrics{margin-top:2.15cqw}
+.fact{font-size:1.73cqw}
+.fact b,.metrics b{display:block;color:var(--white);font-size:2.65cqw;font-weight:680;letter-spacing:-.045em}
+.metrics{display:flex;gap:4.2cqw}
+.metrics p{font-size:1.55cqw}
+.month-case .content{grid-template-columns:34% 1fr;padding-left:8cqw}
+.month-case h1{font-size:4.4cqw}
+.month-case .ask strong{color:var(--white)}
+#zoom[open]{display:block}
+#zoom .close,#zoom #more{position:absolute;z-index:2;right:14px;top:14px;background:#221936;border:1px solid #9085ac}
+#zoom #more{right:62px;font-size:23px}
+.zoom-view{height:100%;width:100%;display:grid;place-items:center;overflow:auto;touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain;padding:58px 0 16px}
+#zoom .zoom-view img{width:95vw;height:calc(100dvh - 74px);object-fit:contain;display:block}
+#zoom.closeup .zoom-view{cursor:default;display:block}
+#zoom.closeup .zoom-view img{width:max(94vw,850px);height:auto;min-height:100%;margin:auto;max-width:none;object-fit:contain}
+#zoom.closeup .zoom-view.landscape img{width:max(145vw,1360px)}
+@media screen and (max-aspect-ratio:1/1){
+#stage .cover.context .content{gap:3.5vw}
+#stage .cover.context .evidence{width:min(61vw,325px);gap:2.65vw}
+#stage .context .evidence figcaption{margin-bottom:.8vw;gap:1.3vw;font-size:clamp(13px,3.55vw,20px)}
+.context figcaption span{font-size:clamp(10px,2.9vw,15px);white-space:nowrap}
+#stage .context .evidence .shot{border-radius:1.55vw}
+#stage .history .panels{grid-template-columns:1fr;gap:3.5vw}
+.panels figure{gap:5vw;justify-content:center}
+.panels figcaption{width:45vw;gap:1vw}
+#stage .panels figcaption span{font-size:clamp(16px,4.5vw,25px)}
+.panels figcaption small{font-size:clamp(11px,3.05vw,18px)}
+#stage .panels figcaption b{font-size:clamp(20px,6.85vw,42px)}
+#stage .panels figcaption em{font-size:clamp(17px,5vw,32px)}
+#stage .panels .shot img{height:min(45vw,22dvh)}
+#stage .annual .shot img{height:min(49vw,25dvh)}
+#stage .goals-line{display:grid;gap:1.7vw;text-align:left;padding-top:2.8vw}
+#stage .goals-line p{font-size:clamp(13px,3.55vw,21px)}
+#stage .goals-line b{font-size:clamp(14px,4vw,23px)}
+#stage .wide .shot{width:100%}
+#stage .sector .comparison figcaption{font-size:4.6vw}
+#stage .three-months{gap:3vw}
+#stage .three-months figure{grid-template-columns:1fr;gap:1.7vw}
+#stage .three-months figure+figure{padding-top:2.8vw}
+#stage .three-months figcaption p{font-size:clamp(14px,4.35vw,24px)}
+.three-months b{font-size:clamp(19px,5.5vw,35px)}
+.three-months small{font-size:clamp(13px,3.8vw,22px)}
+#stage .full-panel .content{gap:4vw}
+#stage .full-panel .shot{order:2}
+#stage .full-panel .shot img{height:min(74vw,37dvh)}
+#stage .full-panel .ask{margin-top:3.5vw;padding-top:3.5vw}
+#stage .full-panel .kicker{margin:0 0 2vw}
+#stage .full-panel .fact,#stage .metrics{margin-top:3.5vw}
+.fact b,.metrics b{font-size:clamp(17px,5vw,35px)}
+#stage .metrics{justify-content:space-evenly}
+#stage .metrics p{font-size:clamp(13px,3.8vw,23px)}
+#stage .history h1,#stage .full-panel h1,#stage .maria h1{font-size:clamp(23px,6.65vw,46px)}
+}
+@media screen and (max-aspect-ratio:1/1) and (max-height:700px),screen and (min-aspect-ratio:2/3) and (max-aspect-ratio:1/1){
+#stage :is(.context,.full-panel,.maria,.history){padding-block:2.3vw;gap:2.5vw}
+#stage :is(.context,.full-panel,.maria,.history) .content{gap:2.5vw}
+#stage .cover.context .evidence{width:min(57vw,285px)}
+#stage .cover.context .brand{width:16.5vw}
+#stage .cover.context .subtitle{margin-top:1.6vw}
+#stage .cover.context .byline{font-size:clamp(12px,3.3vw,18px)}
+#stage .cover.context h1{font-size:min(7.4vw,43px)}
+#stage .cover.context figcaption:before{display:none}
+#stage .history .panels{gap:2.3vw}
+#stage .panels .shot img{height:min(41vw,20dvh)}
+#stage .maria .three-months figure{gap:.75vw}
+#stage .maria .three-months{gap:1.2vw}
+#stage .three-months figure+figure{padding-top:1.5vw}
+#stage .full-panel .shot img{height:min(65vw,32dvh)}
+}
+
+@media screen and (min-width:610px) and (max-aspect-ratio:1/1){
+#stage .sector .comparison{width:min(74vw,57dvh);gap:2.4vw}
+#stage .sector .comparison figcaption{font-size:3.15vw}
+#stage .sector .content{gap:2.4vw}
+#stage .sector h1{font-size:5.5vw}
+#stage .sector{padding-block:2.3vw;gap:2.5vw}
+#stage .sector .brand{width:15vw}
+#stage .sector .kicker{font-size:2.65vw}
+#stage .sector .ask{font-size:3.9vw}
+}
 @media print{
 @page{size:16in 9in;margin:0}
 :root{--dock:0px}
