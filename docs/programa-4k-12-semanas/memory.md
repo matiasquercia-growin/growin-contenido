@@ -12,7 +12,7 @@ Ficha corta para reconocerlos rápido. El seguimiento de pendientes vive en Asan
 
 | Negocio | Quién | Etiqueta | Qué vende | Estado y foco |
 |---|---|---|---|---|
-| Nuevas Reglas | Ger y Fran | "German Porta" y "Buena Cepa Ventas" (esta última sería Fran, a confirmar) | Artículos para el hogar; producto foco: mosquitero | Ya en estructura de packs, con ventas. Foco: rentabilidad (precio) e iterar ángulos ganadores. |
+| Nuevas Reglas | Ger y Fran | "German Porta" (Ger) y "Buena Cepa Ventas" (Fran) | Objetos de diseño para el hogar; producto foco: porta espirales para mosquitos (el "Mosquetero" que nombra Ger parece ser ese, a confirmar) | En estructura de packs desde el 18/12 (un conjunto = un ángulo, con códigos tipo C1), con ventas. Foco: rentabilidad (precio) e iterar ángulos ganadores. |
 | HanamiHome | Jesica (Jesi) | "Jesica Lorenzo" | Hogar y deco, luces de exterior | Vende por mensaje; terminando la tienda. Sigue: módulo de Meta, Etapa 0 y ruleta. |
 | Tienda Par | Pablo y Maru | "Pablo A" | Indumentaria | Tiene un best seller (babucha). Foco: retomar volumen de testeo y sumar venta cruzada. |
 | Bauvic | Fede | "Federico Campise" | Bachas de cemento/terrazo y luminarias | Le compran sobre todo para obra nueva, no para remodelar. Foco: página de producto y volumen de creativos. |
