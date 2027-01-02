@@ -14,3 +14,4 @@ Contexto y decisiones que deben persistir entre sesiones.
 
 ## Links
 - [Sesiones consultoría mastermind](https://docs.google.com/spreadsheets/d/10ykDtVjAeyFXnLcpCjFRBgJqeSQ2vboKsZjDaXsCJbg/edit) — índice en la hoja `indice`.
+- [Sesiones de contenido con Brako (miércoles)](https://docs.google.com/spreadsheets/d/1NhBG61CfDdu65N6k1djW-RGaZ9YzBgZvfFqyoJhPJG0/edit?gid=1621986501) — índice en la hoja `INDICE`.
