@@ -11,3 +11,6 @@ Contexto y decisiones que deben persistir entre sesiones.
 
 ## Cambios al programa
 (Sin cambios registrados todavía; se completa cuando se ajuste algo del programa o su material.)
+
+## Links
+- [Sesiones consultoría mastermind](https://docs.google.com/spreadsheets/d/10ykDtVjAeyFXnLcpCjFRBgJqeSQ2vboKsZjDaXsCJbg/edit) — índice en la hoja `indice`.
